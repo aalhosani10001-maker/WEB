@@ -68,7 +68,7 @@ with sync_playwright() as p:
     requests = []
     page.on("response", lambda r: requests.append(
         f"{r.status} {r.request.resource_type} {r.url}"))
-    page.on("console", lambda m: log.append(f"[وحدة التحكم] {m.type}: {m.text}"))
+    page.on("console", lambda m: m.type == "error" and sum(1 for x in log if x.startswith("[وحدة")) < 5 and log.append(f"[وحدة التحكم] {m.text[:150]}"))
 
     try:
         note(f"فتح: {task['url']}")
