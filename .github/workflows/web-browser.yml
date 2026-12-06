@@ -6,10 +6,6 @@ on:
       task:
         description: "task json (url, device, steps)"
         required: true
-      session:
-        description: "session name to keep logins between runs"
-        required: false
-        default: default
 
 permissions:
   contents: read
@@ -29,13 +25,6 @@ jobs:
           path: ~/.cache/ms-playwright
           key: pw-chromium-1
 
-      - name: Restore session
-        uses: actions/cache/restore@v4
-        with:
-          path: state.json
-          key: session-${{ github.event.inputs.session }}-${{ github.run_id }}
-          restore-keys: session-${{ github.event.inputs.session }}-
-
       - name: Setup
         run: |
           pip install -q playwright
@@ -47,26 +36,17 @@ jobs:
           TASK: ${{ github.event.inputs.task }}
         run: |
           printf '%s' "$TASK" > task.json
-          python web-browser/browse.py task.json out state.json
-
-      - name: Save session
-        if: always()
-        uses: actions/cache/save@v4
-        with:
-          path: state.json
-          key: session-${{ github.event.inputs.session }}-${{ github.run_id }}
+          python web-browser/browse.py task.json out > /dev/null 2>&1 || true
 
       - name: Encrypt result
         if: always()
-        env:
-          KEY: ${{ secrets.BROWSER_KEY }}
         run: |
           mkdir -p sealed
-          if [ -n "$KEY" ]; then
-            (cd out && 7z a -p"$KEY" -mhe=on ../sealed/out.7z . > /dev/null)
-          else
-            cp -r out/. sealed/
-          fi
+          tar czf out.tgz -C out .
+          openssl rand -hex 32 > k.txt
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in out.tgz -out sealed/out.enc -pass file:k.txt
+          openssl pkeyutl -encrypt -pubin -inkey web-browser/lock.pem -pkeyopt rsa_padding_mode:oaep -in k.txt -out sealed/key.enc
+          rm -f k.txt out.tgz
 
       - uses: actions/upload-artifact@v4
         if: always()

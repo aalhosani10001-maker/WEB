@@ -4,8 +4,8 @@
 REPO=aalhosani10001-maker/WEB
 TASK_FILE=$1; SESSION=${2:-default}; OUT=${3:-/home/claude/browse-out}
 BEFORE=$(gh api "repos/$REPO/actions/workflows/web-browser.yml/runs?per_page=1" -q '.workflow_runs[0].id // 0')
-jq -n --arg t "$(cat "$TASK_FILE")" --arg s "$SESSION" \
-  '{ref:"main",inputs:{task:$t,session:$s}}' | \
+jq -n --arg t "$(cat "$TASK_FILE")" \
+  '{ref:"main",inputs:{task:$t}}' | \
   gh api -X POST "repos/$REPO/actions/workflows/web-browser.yml/dispatches" --input - || exit 1
 for i in $(seq 1 20); do
   sleep 4
@@ -23,7 +23,7 @@ AID=$(gh api "repos/$REPO/actions/runs/$RUN/artifacts" -q '.artifacts[0].id // e
 rm -rf "$OUT"; mkdir -p "$OUT"
 if [ -n "$AID" ]; then
   gh api "repos/$REPO/actions/artifacts/$AID/zip" > "$OUT/r.zip" && (cd "$OUT" && unzip -oq r.zip && rm r.zip)
-  if [ -f "$OUT/out.7z" ]; then (cd "$OUT" && 7z x -y -p"$(cat ~/.browser_key)" out.7z > /dev/null && rm out.7z); fi
+  if [ -f "$OUT/out.enc" ]; then (cd "$OUT" && openssl pkeyutl -decrypt -inkey ~/.browser_priv.pem -pkeyopt rsa_padding_mode:oaep -in key.enc -out k.txt && openssl enc -d -aes-256-cbc -pbkdf2 -in out.enc -pass file:k.txt | tar xz && rm -f k.txt key.enc out.enc); fi
   ls "$OUT"; cat "$OUT/log.txt"
 else
   JOB=$(gh api "repos/$REPO/actions/runs/$RUN/jobs" -q '.jobs[0].id')

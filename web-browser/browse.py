@@ -31,7 +31,6 @@ log = []
 
 def note(msg):
     log.append(msg)
-    print(msg, flush=True)
 
 def dump(page, tag):
     try:
