@@ -1,0 +1,76 @@
+name: web-browser
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "task json (url, device, steps)"
+        required: true
+      session:
+        description: "session name to keep logins between runs"
+        required: false
+        default: default
+
+permissions:
+  contents: read
+
+jobs:
+  browse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: web-browser
+
+      - name: Cache browser
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-chromium-1
+
+      - name: Restore session
+        uses: actions/cache/restore@v4
+        with:
+          path: state.json
+          key: session-${{ github.event.inputs.session }}-${{ github.run_id }}
+          restore-keys: session-${{ github.event.inputs.session }}-
+
+      - name: Setup
+        run: |
+          pip install -q playwright
+          python -m playwright install --with-deps chromium > /dev/null
+          sudo apt-get install -y -qq fonts-noto-core fonts-noto-color-emoji > /dev/null
+
+      - name: Browse
+        env:
+          TASK: ${{ github.event.inputs.task }}
+        run: |
+          printf '%s' "$TASK" > task.json
+          python web-browser/browse.py task.json out state.json
+
+      - name: Save session
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: state.json
+          key: session-${{ github.event.inputs.session }}-${{ github.run_id }}
+
+      - name: Encrypt result
+        if: always()
+        env:
+          KEY: ${{ secrets.BROWSER_KEY }}
+        run: |
+          mkdir -p sealed
+          if [ -n "$KEY" ]; then
+            (cd out && 7z a -p"$KEY" -mhe=on ../sealed/out.7z . > /dev/null)
+          else
+            cp -r out/. sealed/
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result
+          path: sealed
+          retention-days: 3
