@@ -19,11 +19,11 @@ for i in $(seq 1 120); do
   sleep 5
 done
 echo "status: $S"
-AID=$(gh api "repos/$REPO/actions/runs/$RUN/artifacts" -q '.artifacts[0].id // empty')
 rm -rf "$OUT"; mkdir -p "$OUT"
-if [ -n "$AID" ]; then
-  gh api "repos/$REPO/actions/artifacts/$AID/zip" > "$OUT/r.zip" && (cd "$OUT" && unzip -oq r.zip && rm r.zip)
-  if [ -f "$OUT/out.enc" ]; then (cd "$OUT" && openssl pkeyutl -decrypt -inkey ~/.browser_priv.pem -pkeyopt rsa_padding_mode:oaep -in key.enc -out k.txt && openssl enc -d -aes-256-cbc -pbkdf2 -in out.enc -pass file:k.txt | tar xz && rm -f k.txt key.enc out.enc); fi
+git clone -q --depth 1 -b results "https://github.com/$REPO" "$OUT.git" 2>/dev/null
+if [ "$(cat "$OUT.git/run.txt" 2>/dev/null)" = "$RUN" ]; then
+  cp "$OUT.git"/*.enc "$OUT"/; rm -rf "$OUT.git"
+  (cd "$OUT" && openssl pkeyutl -decrypt -inkey ~/.browser_priv.pem -pkeyopt rsa_padding_mode:oaep -in key.enc -out k.txt && openssl enc -d -aes-256-cbc -pbkdf2 -in out.enc -pass file:k.txt | tar xz && rm -f k.txt key.enc out.enc)
   ls "$OUT"; cat "$OUT/log.txt"
 else
   JOB=$(gh api "repos/$REPO/actions/runs/$RUN/jobs" -q '.jobs[0].id')
