@@ -1,0 +1,20 @@
+name: probe
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: probe
+      - run: python3 probe/probe.py probe.txt
+      - if: always()
+        run: |
+          mkdir -p p && cp probe.txt p/ 2>/dev/null; cd p
+          git init -q -b probe-out; git config user.name bot; git config user.email bot@users.noreply.github.com
+          echo "${{ github.run_id }}" > run.txt; git add -A; git commit -qm probe
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" probe-out
