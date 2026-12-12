@@ -1,0 +1,24 @@
+SEARCH Academy Awards -> [('Q19020', 'Academy Awards', 'annual awards for cinematic achievements'), ('Q16913666', 'Academy Awards ceremony', 'annual event at which Academy Awards are presented'), ('Q73105727', 'Academy Awards Database', 'database about Academy Award winners and nominées')]
+SEARCH Golden Globe Awards -> [('Q1011547', 'Golden Globes', 'American film and television awards in several categories (1944–)'), ('Q17278465', '72nd Golden Globe Awards', '2015 film and television award ceremony, on the 11th of January in Beverly Hills, Los Angeles, California, United States of America, honoring achievements in 2014 filmmaking and televisionmaking'), ('Q21094897', '73rd Golden Globe Awards', '2016 film and television award ceremony, on the 10th of January in Beverly Hills, Los Angeles, California, United States of America, honoring achievements in 2015 filmmaking and televisionmaking')]
+SEARCH Primetime Emmy Awards -> [('Q1044427', 'Primetime Emmy Award', 'Academy of Television Arts & Sciences accolade'), ('Q123737', 'Emmy Award', 'American television production award'), ('Q583972', 'Primetime Emmy Award for Outstanding Directing for a Drama Series', 'award')]
+SEARCH British Academy Film Awards -> [('Q732997', 'British Academy Film Awards', 'annual award show hosted by the British Academy of Film and Television Arts'), ('Q159661', 'British Academy of Film and Television Arts', 'independent charity'), ('Q400007', 'BAFTA Award for Best Actor in a Leading Role', 'British film award for actors')]
+SEARCH Palme d'Or -> [('Q179808', "Palme d'Or", 'highest prize awarded at the Cannes Film Festival'), ('Q131238999', "Palme d'Or", 'French clothing company'), ('Q125959957', "Palme D'or Gardens", 'garden in Abuja')]
+SEARCH Golden Lion -> [('Q209459', 'Golden Lion', 'highest prize given to a film at the Venice Film Festival'), ('Q5378653', 'Lion', '1557 warship'), ('Q55738748', 'Golden Lion', 'architecture prize')]
+SEARCH Golden Bear -> [('Q2512671', 'Golden Bear', 'US training ship'), ('Q154590', 'Golden Bear', 'prize awarded for the best film at the Berlin International Film Festival'), ('Q9424', 'Jack Nicklaus', 'American golfer (born 1940)')]
+SEARCH Critics' Choice Movie Awards -> [('Q7585305', "Critics' Choice Awards", 'American–Canadian annual film awards'), ('Q24261852', "Critics' Choice Movie Awards 2015: The winners list", 'news article from Entertainment Weekly'), ('Q21725054', "21st Critics' Choice Awards", 'annual US film awards ceremony')]
+SEARCH Screen Actors Guild Awards -> [('Q268200', 'Actor Awards', 'film and television awards given by the Screen Actors Guild‐American Federation of Television and Radio Artists in several categories (1995–)'), ('Q259957', '17th Screen Actors Guild Awards', 'award ceremony in United States of America'), ('Q17669599', 'Screen Actors Guild Awards nominations released', 'Wikinews article')]
+SEARCH Primetime Emmy Award for Outstanding Drama Series -> [('Q989438', 'Primetime Emmy Award for Outstanding Drama Series', 'award')]
+SEARCH FAIL British Academy Television Awards <HTTPError 429: 'Too Many Requests'>
+GROUP oscars Q19020: rows=4247 works=1205 tv_rows=7 years=1928-2026 no_year=16 size=2625KB time=1.4s
+   cats: [('جائزة الأوسكار لأفضل تصميم إنتاج', 336), ('جائزة الأوسكار لأفضل صوت', 318), ('جائزة الأوسكار لأفضل تأثيرات بصرية', 234), ('جائزة الأوسكار لأفضل سيناريو مقتبس', 229), ('جائزة الأوسكار لأفضل فلم رسوم متحركة قصير', 211), ('جائزة الأوسكار لأفضل سيناريو أصلي', 210), ('جائزة الأوسكار لأفضل مونتاج', 207), ('جائزة الأوسكار لأفضل ممثل', 199), ('جائزة الأوسكار لأفضل ممثلة', 198), ('جائزة الأوسكار لأفضل فلم وثائقي', 195), ('جائزة الأوسكار لأفضل فلم وثائقي قصير', 192), ('جائزة الأوسكار لأفضل ممثل مساعد', 176)]
+    2026 جائزة الأوسكار لأفضل سيناريو مقتبس tm=1054867 tt=-
+    2026 جائزة الأوسكار لأفضل مونتاج tm=1054867 tt=-
+    2026 جائزة الأوسكار لأفضل اختيار ممثلين tm=1054867 tt=-
+    2026 جائزة الأوسكار لأفضل ممثل مساعد tm=1054867 tt=-
+    2026 جائزة الأوسكار لأفضل ممثل مساعد tm=1054867 tt=-
+    2026 جائزة الأوسكار لأفضل سيناريو مقتبس tm=1054867 tt=-
+GROUP FAIL globes <HTTPError 429: 'Aggressively rate-limiting to 1 req / min - this rule was created during active wdqs outage (797a132)'>
+GROUP FAIL emmys <HTTPError 429: 'Aggressively rate-limiting to 1 req / min - this rule was created during active wdqs outage (797a132)'>
+GROUP FAIL palme <HTTPError 429: 'Aggressively rate-limiting to 1 req / min - this rule was created during active wdqs outage (797a132)'>
+GROUP FAIL lion <HTTPError 429: 'Aggressively rate-limiting to 1 req / min - this rule was created during active wdqs outage (797a132)'>
+GROUP FAIL bear <HTTPError 429: 'Aggressively rate-limiting to 1 req / min - this rule was created during active wdqs outage (797a132)'>
