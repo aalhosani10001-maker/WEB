@@ -1,43 +1,39 @@
-# فحص حي: قائمة الفائزين بالجوائز من ويكي بيانات (بدون أي مفاتيح)
-import json, urllib.request, urllib.parse, sys, time
+# فحص حي لمصادر منصّاتي من خوادم البناء: يطبع شكل الردود المهمة ويتأكد أن الحقول التي يقرأها الكود موجودة
+import json, re, urllib.request, urllib.parse, gzip, io, sys, time
 out = []
 def log(*a): out.append(' '.join(str(x) for x in a))
-UA = {'User-Agent': 'MansatiProbe/1.0 (personal app)', 'Accept': 'application/sparql-results+json'}
-def sparql(q):
-    u = 'https://query.wikidata.org/sparql?' + urllib.parse.urlencode({'query': q, 'format': 'json'})
+def tm(path, **p):
+    p['api_key'] = KEY
+    u = 'https://api.themoviedb.org/3' + path + '?' + urllib.parse.urlencode(p)
     t = time.time()
-    with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=70) as r: raw = r.read()
-    return json.loads(raw)['results']['bindings'], len(raw), time.time() - t
-def search(s):
-    u = 'https://www.wikidata.org/w/api.php?' + urllib.parse.urlencode({'action': 'wbsearchentities', 'search': s, 'language': 'en', 'format': 'json', 'limit': 3})
-    j = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': UA['User-Agent']}), timeout=20))
-    return [(x['id'], x.get('label'), x.get('description')) for x in j.get('search', [])]
-for s in ['Academy Awards', 'Golden Globe Awards', 'Primetime Emmy Awards', 'British Academy Film Awards', 'Palme d\'Or', 'Golden Lion', 'Golden Bear', 'Critics\' Choice Movie Awards', 'Screen Actors Guild Awards', 'Primetime Emmy Award for Outstanding Drama Series', 'British Academy Television Awards']:
-    try: log('SEARCH', s, '->', search(s))
-    except Exception as e: log('SEARCH FAIL', s, repr(e))
-TPL = '''SELECT ?work ?tm ?tt ?award ?awardLabel ?year WHERE {
-  { ?award wdt:P31 wd:%s } UNION { VALUES ?award { wd:%s } }
-  { ?work p:P166 ?st . ?st ps:P166 ?award . } UNION { ?p p:P166 ?st . ?st ps:P166 ?award ; pq:P1686 ?work . }
-  OPTIONAL { ?st pq:P585 ?d1 } OPTIONAL { ?st pq:P805 ?ev . ?ev wdt:P585 ?d2 }
-  BIND(YEAR(COALESCE(?d1, ?d2)) AS ?year)
-  OPTIONAL { ?work wdt:P4947 ?tm } OPTIONAL { ?work wdt:P4983 ?tt }
-  FILTER(BOUND(?tm) || BOUND(?tt))
-  SERVICE wikibase:label { bd:serviceParam wikibase:language "ar,en". }
-}'''
-for name, g in [('oscars', 'Q19020'), ('globes', 'Q1011547'), ('emmys', 'Q1044427'), ('palme', 'Q179808'), ('lion', 'Q209459'), ('bear', 'Q154590')]:
-    try:
-        rows, size, dt = sparql(TPL % (g, g))
-        works = {r['work']['value'] for r in rows}
-        yrs = [int(r['year']['value']) for r in rows if 'year' in r]
-        noy = sum(1 for r in rows if 'year' not in r)
-        tv = sum(1 for r in rows if 'tt' in r)
-        aw = {}
-        for r in rows: aw[r['awardLabel']['value']] = aw.get(r['awardLabel']['value'], 0) + 1
-        log(f'GROUP {name} {g}: rows={len(rows)} works={len(works)} tv_rows={tv} years={min(yrs) if yrs else None}-{max(yrs) if yrs else None} no_year={noy} size={size/1e3:.0f}KB time={dt:.1f}s')
-        log('   cats:', sorted(aw.items(), key=lambda x: -x[1])[:12])
-        recent = sorted([r for r in rows if 'year' in r], key=lambda r: -int(r['year']['value']))[:6]
-        for r in recent: log('   ', r['year']['value'], r['awardLabel']['value'], 'tm=' + r.get('tm', {}).get('value', '-'), 'tt=' + r.get('tt', {}).get('value', '-'))
-    except Exception as e:
-        log('GROUP FAIL', name, repr(e)[:300])
+    with urllib.request.urlopen(u, timeout=20) as r: j = json.load(r)
+    log(f'  [{time.time()-t:.2f}s] {path}')
+    return j
+def check(name, cond): log(('OK   ' if cond else 'FAIL ') + name)
+# ملف تقييمات آي إم دي بي
+try:
+    t = time.time()
+    raw = urllib.request.urlopen('https://datasets.imdbws.com/title.ratings.tsv.gz', timeout=60).read()
+    lines = gzip.decompress(raw).decode().splitlines()
+    rows = {l.split('\t')[0]: l.split('\t')[1:] for l in lines[1:]}
+    kept = sum(1 for v in rows.values() if int(v[1]) >= 5)
+    check('imdb ratings size=%.1fMB rows=%d kept(>=5 votes)=%d header=%r (%.1fs)' % (len(raw) / 1e6, len(rows), kept, lines[0], time.time() - t), len(rows) > 100000)
+    check('Breaking Bad rating=%s' % rows.get('tt0903747'), 'tt0903747' in rows)
+except Exception as ex:
+    log('FAIL imdb exception:', repr(ex))
+# الرابط المباشر من المصدر القديم
+try:
+    q = 'query S($country: Country!, $lang: Language!, $filter: TitleFilter) { popularTitles(country: $country, first: 6, filter: $filter) { edges { node { id objectType content(country: $country, language: $lang) { title originalReleaseYear externalIds { imdbId } } offers(country: $country, platform: WEB) { monetizationType standardWebURL availableTo subtitleLanguages audioLanguages package { shortName clearName } } } } } }'
+    body = json.dumps({'query': q, 'variables': {'country': 'AE', 'lang': 'en', 'filter': {'searchQuery': 'Breaking Bad', 'objectTypes': ['SHOW']}}}).encode()
+    req = urllib.request.Request('https://apis.justwatch.com/graphql', data=body, headers={'Content-Type': 'application/json', 'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)', 'Origin': 'https://www.justwatch.com', 'Referer': 'https://www.justwatch.com/'})
+    j = json.load(urllib.request.urlopen(req, timeout=20))
+    if 'errors' in j: log('FAIL jw errors', json.dumps(j['errors'])[:400])
+    n = j['data']['popularTitles']['edges'][0]['node']
+    check('jw match imdb=%s offers=%s' % (n['content']['externalIds']['imdbId'], [(o['package']['clearName'], o['monetizationType'], (o['standardWebURL'] or '')[:50]) for o in n['offers']][:5]), bool(n['offers']))
+    pq = json.dumps({'query': 'query P($country: Country!) { packages(country: $country, platform: WEB, includeAddons: false) { shortName clearName technicalName } }', 'variables': {'country': 'AE'}}).encode()
+    pj = json.load(urllib.request.urlopen(urllib.request.Request('https://apis.justwatch.com/graphql', data=pq, headers=dict(req.headers)), timeout=20))
+    check('jw packages=%d sample=%s' % (len(pj['data']['packages']), [p['clearName'] for p in pj['data']['packages'][:12]]), True)
+except Exception as ex:
+    log('FAIL jw exception:', repr(ex))
 open(sys.argv[1], 'w').write('\n'.join(out) + '\n')
 print('\n'.join(out))
