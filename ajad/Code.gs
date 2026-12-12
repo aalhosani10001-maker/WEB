@@ -12,7 +12,7 @@ function sheet_() {
     sh.appendRow(HEAD);
     sh.setFrozenRows(1);
     sh.setRightToLeft(true);
-    sh.getRange(1, 1, 1, HEAD.length).setFontWeight('bold').setBackground('#31006f').setFontColor('#ffffff');
+    sh.getRange(1, 1, 1, HEAD.length).setFontWeight('bold').setBackground('#231f4e').setFontColor('#ffffff');
   }
   return sh;
 }
