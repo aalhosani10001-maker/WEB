@@ -1,0 +1,9 @@
+oscars: 1858 results -> 1850 rows
+globes: 313 results -> 313 rows
+emmys: 363 results -> 346 rows
+bafta: 668 results -> 667 rows
+palme: 95 results -> 95 rows
+lion: 75 results -> 75 rows
+bear: 96 results -> 96 rows
+sag: 2 results -> 2 rows
+critics: 131 results -> 124 rows
