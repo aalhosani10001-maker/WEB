@@ -208,7 +208,7 @@ td.c{text-align:center;font-weight:700}
 .dochead img{height:64px}.dochead p{margin:4px 0 0;color:#625d73;font-size:14px}
 #printArea{display:none}
 @media print{@page{size:A4;margin:14mm}body{background:#fff!important}header,footer,.view,.modal{display:none!important}#printArea{display:block!important}
-#printArea .doc{padding:0;margin:0;border-radius:0}.kpis{grid-template-columns:repeat(4,1fr)!important}.keep,tr{break-inside:avoid}h2{break-after:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+#printArea .doc{padding:0;margin:0;border-radius:0;font-size:13px}#printArea .doc li,#printArea .doc p{font-size:13px;line-height:1.55}#printArea .doc td{font-size:12px;padding:6px 8px}.et{table-layout:fixed}#printArea .cohorts div{font-size:12px}.kpis{grid-template-columns:repeat(4,1fr)!important}.keep,tr{break-inside:avoid}h2{break-after:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 <div id="printArea"></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div id="modalBox"></div></div>
@@ -628,10 +628,10 @@ function deptReport(list,d){
   <h2>الموظفون</h2>${empTable(L)}
   <h2>ما كتبه الموظفون</h2>${li(L.filter(r=>r.challenge||r.wish).slice(0,15).map(r=>(r.challenge?'التحدي: '+esc(r.challenge):'')+(r.wish?' — يتمنى: '+esc(r.wish):'')))}`;
 }
-function empTable(L){return `<table><thead><tr><th>الاسم</th><th>الإدارة</th><th>الفئة</th><th>أولوية عالية</th><th>الساعات</th></tr></thead><tbody>${L.map(r=>{const p=plan(r);return `<tr><td>${esc(r.name)}</td><td>${esc(depById[r.dept]?.[1]||'')}</td><td>${esc(famById[r.fam]?.[1]||'')}</td><td>${p.items.filter(i=>i.pri===2).slice(0,4).map(i=>esc(C[i.id][0])).join('، ')}${p.hi>4?' و'+(p.hi-4)+' أخرى':''}</td><td class="c">${p.hours}</td></tr>`}).join('')}</tbody></table>`}
+function empTable(L){return `<table class="et"><colgroup><col style="width:17%"><col style="width:19%"><col style="width:17%"><col><col style="width:8%"></colgroup><thead><tr><th>الاسم</th><th>الإدارة</th><th>الفئة</th><th>أولوية عالية</th><th>الساعات</th></tr></thead><tbody>${L.map(r=>{const p=plan(r);return `<tr><td>${esc(r.name)}</td><td>${esc(depById[r.dept]?.[1]||'')}</td><td>${esc(famById[r.fam]?.[1]||'')}</td><td>${p.items.filter(i=>i.pri===2).slice(0,4).map(i=>esc(C[i.id][0])).join('، ')}${p.hi>4?' و'+(p.hi-4)+' أخرى':''}</td><td class="c">${p.hours}</td></tr>`}).join('')}</tbody></table>`}
 function planReport(list){
   const A=analyze(list);
-  return docHead('خطة الدورات والدفعات المقترحة','مركز أجاد للتدريب — للاعتماد')+A.demand.slice(0,12).map(x=>`<section class="keep"><h2>${esc(C[x.id][0])} <small>· ${C[x.id][1]} ساعات · ${C[x.id][3]?'متوفرة في أجاد':'تحتاج بناء'}</small></h2>${cohorts(x)}</section>`).join('');
+  return docHead('خطة الدورات والدفعات المقترحة','مركز أجاد للتدريب — للاعتماد')+A.demand.slice(0,8).map(x=>`<section class="keep"><h2>${esc(C[x.id][0])} <small>· ${C[x.id][1]} ساعات · ${C[x.id][3]?'متوفرة في أجاد':'تحتاج بناء'}</small></h2>${cohorts(x)}</section>`).join('');
 }
 function showReport(){
   const L=window._list,el=$('#report');if(!el)return;
