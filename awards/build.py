@@ -4,8 +4,9 @@ UA = {'User-Agent': 'MansatiAwards/1.0 (personal app; weekly)', 'Accept': 'appli
 GROUPS = [('oscars', 'Q19020', 'الأوسكار'), ('globes', 'Q1011547', 'غولدن غلوب'), ('emmys', 'Q1044427', 'إيمي'),
           ('bafta', 'Q732997', 'بافتا'), ('palme', 'Q179808', 'السعفة الذهبية — كان'), ('lion', 'Q209459', 'الأسد الذهبي — فينيسيا'),
           ('bear', 'Q154590', 'الدب الذهبي — برلين'), ('sag', 'Q268200', 'نقابة الممثلين'), ('critics', 'Q7585305', 'اختيار النقاد')]
-TPL = '''SELECT DISTINCT ?work ?tm ?tt ?award ?awardLabel ?year WHERE {
-  { ?award wdt:P31 wd:%s } UNION { ?award wdt:P279 wd:%s } UNION { VALUES ?award { wd:%s } }
+TPL = '''SELECT DISTINCT ?g ?work ?tm ?tt ?awardLabel ?year WHERE {
+  VALUES ?g { %s }
+  { ?award wdt:P31 ?g } UNION { ?award wdt:P279 ?g } UNION { BIND(?g AS ?award) }
   { ?work p:P166 ?st . ?st ps:P166 ?award . } UNION { ?p p:P166 ?st . ?st ps:P166 ?award ; pq:P1686 ?work . }
   OPTIONAL { ?st pq:P585 ?d1 } OPTIONAL { ?st pq:P805 ?ev . ?ev wdt:P585 ?d2 }
   BIND(YEAR(COALESCE(?d1, ?d2)) AS ?year)
@@ -29,22 +30,22 @@ def short(label):
     m = re.search('(أفضل.*)$', label)
     return m.group(1).strip() if m else ''
 cats, catIdx, rows, seen, report = [], {}, [], set(), []
-for gi, (key, qid, name) in enumerate(GROUPS):
-    if gi: time.sleep(65)
-    try: res = sparql(TPL % (qid, qid, qid))
-    except Exception as e: report.append(f'{key}: FAIL {e!r}'); continue
-    n0 = len(rows)
-    for r in res:
-        tid = ('m:' + r['tm']['value']) if 'tm' in r else ('s:' + r['tt']['value'])
-        if not re.fullmatch(r'[ms]:\d+', tid): continue
-        y = int(r['year']['value']) if 'year' in r else 0
-        c = short(r.get('awardLabel', {}).get('value', ''))
-        if c not in catIdx: catIdx[c] = len(cats); cats.append(c)
-        k = (tid, gi, y, catIdx[c])
-        if k in seen: continue
-        seen.add(k); rows.append([tid, gi, y, catIdx[c]])
-    report.append(f'{key}: {len(res)} results -> {len(rows) - n0} rows')
-    print(report[-1], flush=True)
+gidx = {qid: i for i, (_, qid, _) in enumerate(GROUPS)}
+res = sparql(TPL % ' '.join('wd:' + q for _, q, _ in GROUPS))
+count = [0] * len(GROUPS)
+for r in res:
+    gi = gidx.get(r['g']['value'].rsplit('/', 1)[-1])
+    if gi is None: continue
+    tid = ('m:' + r['tm']['value']) if 'tm' in r else ('s:' + r['tt']['value'])
+    if not re.fullmatch(r'[ms]:\d+', tid): continue
+    y = int(r['year']['value']) if 'year' in r else 0
+    c = short(r.get('awardLabel', {}).get('value', ''))
+    if c not in catIdx: catIdx[c] = len(cats); cats.append(c)
+    k = (tid, gi, y, catIdx[c])
+    if k in seen: continue
+    seen.add(k); rows.append([tid, gi, y, catIdx[c]]); count[gi] += 1
+report = [f'results={len(res)} rows={len(rows)}'] + [f'{GROUPS[i][0]}: {count[i]}' for i in range(len(GROUPS))]
+print('\n'.join(report), flush=True)
 out = {'updated': datetime.date.today().isoformat(), 'groups': [{'k': k, 'n': n} for k, _, n in GROUPS], 'cats': cats, 'rows': rows}
 json.dump(out, open(sys.argv[1], 'w'), ensure_ascii=False, separators=(',', ':'))
 open(sys.argv[2], 'w').write('\n'.join(report) + '\n')
