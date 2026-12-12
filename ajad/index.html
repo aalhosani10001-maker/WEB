@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بوصلة أجاد للتطوير المهني</title>
+<meta name="claude:search" content="منصة عربية لتحليل الاحتياجات التدريبية لموظفي مؤسسة. يجيب الموظف عن أسئلة تناسب وظيفته وإدارته ومستواه ويحصل على خطة تطوير فردية بالدورات حسب الأولوية. ولمسؤول التدريب لوحة تحليلات تجمع الاحتياجات في دفعات وتقترح دورات جديدة وتحليلاً ذكياً.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f2fa,#120a20);--card:light-dark(#fff,#1d1232);--ink:light-dark(#1d1030,#efe9f7);--mute:light-dark(#655b73,#b3a8c4);--line:light-dark(#e3dbec,#33264a);--p:light-dark(#31006f,#b89cf0);--pd:#31006f;--t:light-dark(#2f8587,#6cc7c9);--tl:light-dark(#e3f1f0,#183a3b);--pl:light-dark(#ece4f6,#2a1a45);--hi:light-dark(#c2185b,#ff7aa8);--hil:light-dark(#fbe3ec,#43182a);--md:light-dark(#b26a00,#ffc062);--mdl:light-dark(#fff1d9,#3d2c10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Almarai,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{line-height:1.25;margin:0 0 .4em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>window.AJAD_API="";/* رابط البرنامج النصي في جوجل */</script>
+</head>
+<body>
+
+<style>
+header{background:var(--pd);color:#fff}
+header .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;margin-inline-end:auto}
+.brand svg{flex:none}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;padding:9px 14px;border-radius:10px;font-weight:700;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current]{background:#fff;color:#31006f}
+nav a.hide{display:none}
+</style>
+<header><div class="wrap">
+<div class="brand"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#6cc7c9" stroke-width="3"/><path d="M20 6l5 14-5 14-5-14z" fill="#fff"/><path d="M20 6l5 14h-10z" fill="#6cc7c9"/></svg>بوصلة أجاد</div>
+<nav id="nav">
+<a href="#home">الرئيسية</a>
+<a href="#survey">الاستبيان</a>
+<a href="#plan">خطتي</a>
+</nav>
+</div></header>
+
+<style>
+.view{display:none}.view.on{display:block}
+.hero{background:var(--pd);color:#fff;padding:34px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;align-items:center}
+.hero h1{font-size:clamp(32px,5vw,50px);font-weight:800;line-height:1.12}
+.hero p{font-size:18px;color:#e4dcf2;max-width:34em}
+.cta{display:inline-flex;align-items:center;gap:8px;background:#6cc7c9;color:#12062a;font-weight:800;border:0;border-radius:12px;padding:14px 26px;font-size:17px;min-height:48px;text-decoration:none}
+.cta.ghost{background:transparent;color:#fff;border:2px solid #ffffff66}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:-34px}
+.steps3 div{background:var(--card);border-radius:16px;padding:18px;box-shadow:0 6px 24px #31006f18}
+.steps3 b{display:block;color:var(--p);font-size:18px;margin-bottom:4px}
+.steps3 span{color:var(--mute);font-size:15px}
+.note{background:var(--tl);border-radius:14px;padding:14px 18px;margin:22px 0;font-size:15px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero svg.art{max-height:220px}.steps3{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="v-home">
+<div class="hero"><div class="wrap">
+<div>
+<h1>اعرف احتياجك، واحصل على خطة تطويرك خلال 10 دقائق</h1>
+<p>منصة مركز أجاد للتدريب لكل موظفي مدينة الشارقة للخدمات الإنسانية: معلمين واختصاصيين وإداريين وقياديين. تجيب عن أسئلة تخص وظيفتك أنت، ويقترح لك النظام الدورات ومسار التطوير المناسب حسب الأولوية.</p>
+<div class="ctas"><a class="cta" href="#survey">ابدأ الاستبيان</a><a class="cta ghost" href="#plan">شوف خطتي</a></div>
+</div>
+<svg class="art" viewBox="0 0 400 320" aria-hidden="true">
+<circle cx="200" cy="160" r="140" fill="#ffffff10"/><circle cx="200" cy="160" r="104" fill="none" stroke="#6cc7c9" stroke-width="4" stroke-dasharray="4 10"/>
+<circle cx="200" cy="160" r="70" fill="#ffffff14"/>
+<path d="M200 70l22 90-22 90-22-90z" fill="#fff"/><path d="M200 70l22 90h-44z" fill="#6cc7c9"/><circle cx="200" cy="160" r="9" fill="#31006f" stroke="#fff" stroke-width="3"/>
+<g font-family="Almarai" font-weight="700" font-size="15" fill="#fff" text-anchor="middle">
+<rect x="20" y="40" width="104" height="38" rx="19" fill="#6cc7c9"/><text x="72" y="64" fill="#12062a">الإلزامي</text>
+<rect x="280" y="46" width="104" height="38" rx="19" fill="#fff"/><text x="332" y="70" fill="#31006f">التربوي</text>
+<rect x="10" y="236" width="118" height="38" rx="19" fill="#fff"/><text x="69" y="260" fill="#31006f">التخصصي</text>
+<rect x="276" y="240" width="110" height="38" rx="19" fill="#6cc7c9"/><text x="331" y="264" fill="#12062a">القيادي</text>
+</g></svg>
+</div></div>
+<div class="wrap">
+<div class="steps3">
+<div><b>1. عرّف بنفسك</b><span>إدارتك، وظيفتك، خبرتك، ودورك القيادي إن وجد.</span></div>
+<div><b>2. قيّم كفاءاتك</b><span>عبارات مختارة حسب وظيفتك وإدارتك، تقيّم نفسك فيها من 1 إلى 5.</span></div>
+<div><b>3. استلم خطتك</b><span>دورات مرتبة حسب الأولوية، وتطوير عملي، وفرصة تكون مدرباً داخلياً.</span></div>
+</div>
+<p class="note"><b>خصوصيتك:</b> إجاباتك يطلع عليها فريق مركز أجاد فقط لتخطيط التدريب، ولا تُستخدم في تقييم أدائك. ما نسأل عن أي بيانات صحية أو شخصية حساسة.</p>
+</div>
+</section>
+
+<style>
+.panel{background:var(--card);border-radius:18px;padding:22px;margin:22px 0;box-shadow:0 4px 20px #31006f10}
+.prog{display:flex;gap:6px;margin:22px 0 6px}
+.prog i{flex:1;height:7px;border-radius:9px;background:var(--line)}
+.prog i.on{background:var(--t)}
+.stepname{color:var(--mute);font-size:14px}
+label.f{display:block;font-weight:700;margin:14px 0 6px}
+.f small{font-weight:400;color:var(--mute)}
+input[type=text],select,textarea{width:100%;font-size:16px;padding:11px 13px;border:1.5px solid var(--line);border-radius:11px;background:var(--bg);min-height:46px}
+textarea{min-height:92px;resize:vertical}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.chips label{display:block;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;cursor:pointer;background:var(--bg)}
+.chips input{position:absolute;opacity:0}
+.chips label:has(input:checked){border-color:var(--p);background:var(--pl);box-shadow:inset 0 0 0 1px var(--p)}
+.chips label:has(input:focus-visible){outline:3px solid var(--t)}
+.chips b{display:block;font-size:15px}.chips span{font-size:13px;color:var(--mute)}
+.rate{border:0;border-bottom:1px solid var(--line);margin:0;padding:14px 0}
+.rate legend{font-weight:700;padding:0;margin-bottom:8px;float:right;width:100%}
+.rate .tag{font-size:12px;color:var(--t);font-weight:700;display:block}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;clear:both}
+.scale label{text-align:center;border:1.5px solid var(--line);border-radius:10px;padding:7px 2px;cursor:pointer;min-height:44px;font-size:12px;line-height:1.3;background:var(--bg)}
+.scale label b{display:block;font-size:17px}
+.scale input{position:absolute;opacity:0}
+.scale label:has(input:checked){background:var(--p);border-color:var(--p);color:light-dark(#fff,#12062a)}
+.scale label:has(input:focus-visible){outline:3px solid var(--t)}
+.legend5{font-size:13px;color:var(--mute);background:var(--pl);border-radius:10px;padding:10px 12px}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.btn{border:0;border-radius:11px;padding:12px 22px;font-weight:800;min-height:46px;background:var(--p);color:light-dark(#fff,#12062a)}
+.btn.sec{background:var(--pl);color:var(--p)}
+.btn.t{background:var(--t);color:light-dark(#fff,#0c2526)}
+.err{color:var(--hi);font-weight:700;min-height:1.4em;margin-top:8px}
+.saved{background:var(--tl);border-radius:12px;padding:12px 16px;margin-top:14px}
+@media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}.scale label{font-size:0}.scale label b{font-size:17px}}
+</style>
+<section class="view" id="v-survey"><div class="wrap">
+<div class="prog" id="prog"></div>
+<div class="stepname" id="stepname"></div>
+<div class="panel" id="survey"></div>
+</div></section>
+
+<style>
+.planhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:end;margin-top:24px}
+.planhead h2{font-size:clamp(26px,4vw,38px);color:var(--p)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.kpi{background:var(--card);border-radius:16px;padding:16px}
+.kpi b{display:block;font-size:34px;font-weight:800;line-height:1.1;color:var(--p)}
+.kpi span{color:var(--mute);font-size:14px}
+.kpi.hi b{color:var(--hi)}.kpi.t b{color:var(--t)}
+.courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.course{background:var(--card);border-radius:14px;padding:15px 16px;border-inline-start:6px solid var(--md)}
+.course.h{border-inline-start-color:var(--hi)}
+.course h4{font-size:16px;margin-bottom:6px}
+.course .meta{display:flex;gap:6px;flex-wrap:wrap;font-size:12.5px}
+.pill{border-radius:20px;padding:2px 10px;background:var(--pl);color:var(--p);font-weight:700}
+.pill.h{background:var(--hil);color:var(--hi)}.pill.m{background:var(--mdl);color:var(--md)}.pill.t{background:var(--tl);color:var(--t)}
+.dev{background:var(--card);border-radius:16px;padding:18px 20px}
+.dev li{margin:6px 0}
+h3.sec{font-size:22px;margin:28px 0 12px}
+.empty{background:var(--card);border-radius:16px;padding:28px;text-align:center;color:var(--mute)}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.planhead{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="v-plan"><div class="wrap" id="planBox"></div></section>
+
+<style>
+.dhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:24px 0 4px}
+.dhead h2{font-size:clamp(26px,4vw,38px);color:var(--p);margin:0}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.switch{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;background:var(--mdl);color:var(--md);border-radius:11px;padding:8px 12px;min-height:44px}
+.bars{background:var(--card);border-radius:16px;padding:8px 18px}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.bar:last-child{border:0}
+.bar .nm{font-weight:700;font-size:14.5px}
+.bar .nm small{display:block;font-weight:400}
+.track{display:flex;height:16px;border-radius:9px;background:var(--bg);overflow:hidden}
+.track i{display:block;height:100%}
+.track .h{background:var(--hi)}.track .m{background:var(--md);opacity:.75}
+.bar .ct{font-weight:800;font-size:18px;color:var(--p)}
+.cohorts{grid-column:1/-1;background:var(--pl);border-radius:12px;padding:12px 14px;font-size:14px;cursor:auto}
+.cohorts h5{margin:6px 0 2px;font-size:14px;color:var(--p)}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:14px;overflow:hidden;font-size:14px}
+th,td{padding:9px 10px;text-align:start;border-bottom:1px solid var(--line)}
+th{background:var(--pl);color:var(--p);font-size:13px}
+td.c{text-align:center;font-weight:700}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.box{background:var(--card);border-radius:16px;padding:16px 18px}
+.box ul{margin:0;padding-inline-start:18px}
+.lv{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:8px;align-items:center;font-size:14px;margin:7px 0}
+.lv .track{height:12px}
+.lv .track .a{background:var(--p)}.lv .track .b{background:var(--t)}
+.quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.quotes div{background:var(--card);border-radius:12px;padding:12px 14px;font-size:14.5px}
+.quotes small{display:block;color:var(--mute);margin-top:6px}
+.ai{background:var(--card);border-radius:16px;padding:18px 20px;border:2px solid var(--t)}
+.ai h4{color:var(--p);margin:16px 0 6px;font-size:17px}
+.ai li{margin:4px 0}
+#emps tr{cursor:pointer}
+.modal{position:fixed;inset:0;background:#0b0418aa;display:none;align-items:flex-start;justify-content:center;padding:20px;overflow:auto;z-index:9}
+.modal.on{display:flex}
+.modal>div{background:var(--bg);border-radius:18px;max-width:900px;width:100%;padding:6px 18px 18px}
+.sample{font-size:13px;color:var(--md);font-weight:700}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:minmax(0,1fr) auto}.bar .track{grid-column:1/-1;grid-row:2}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<section class="view" id="v-dashboard"><div class="wrap" id="dash"></div></section>
+<footer style="text-align:center;padding:26px 16px;color:var(--mute);font-size:14px">مركز أجاد للتدريب · مدينة الشارقة للخدمات الإنسانية · <a href="#dashboard" style="color:var(--p)">دخول فريق أجاد</a></footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div id="modalBox"></div></div>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ===== المسارات ===== */
+const TR={m:['إلزامي مشترك',1],t:['تربوي',2],k:['تخصصي',3],q:['قيادي',4],r:['رقمي وذكاء اصطناعي',5],d:['إداري وإعلامي',6]};
+
+/* ===== كتالوج الدورات: [العنوان، الساعات، المسار، متوفرة في أجاد، عبارة التقييم الذاتي] ===== */
+const C={
+rights:['حقوق الأشخاص ذوي الإعاقة',2,'m',0,'أعرف حقوق الأشخاص ذوي الإعاقة وأطبقها في تعاملي اليومي'],
+protect:['حماية المستفيد من الإساءة والإبلاغ',3,'m',0,'أعرف علامات الإساءة والإهمال وخطوات الإبلاغ المعتمدة'],
+privacy:['الخصوصية وسرية البيانات',2,'m',0,'أتعامل مع بيانات المستفيدين والأسر بسرية وأعرف حدود مشاركتها'],
+safety:['السلامة والإخلاء الميسر',3,'m',0,'أعرف خطة الطوارئ والإخلاء الميسر لمن لديهم احتياجات حركية أو حسية'],
+inccomm:['التواصل الدامج ولغة الإشارة الأساسية',2,'m',1,'أتواصل باحترام ووضوح مع الأشخاص ذوي الإعاقة، وأعرف أساسيات لغة الإشارة'],
+access:['الوصول الرقمي والمحتوى الميسر',2,'m',0,'أجهّز ملفاتي ورسائلي بشكل ميسر (خط واضح، تباين، نص بديل للصور)'],
+ai:['الذكاء الاصطناعي المسؤول في العمل',6,'r',0,'أستخدم أدوات الذكاء الاصطناعي في عملي بشكل آمن ومسؤول'],
+digital:['أدوات العمل الرقمية والتعاون',4,'r',0,'أستخدم البريد والتقويم والملفات المشتركة والاجتماعات المرئية بكفاءة'],
+cyber:['الأمن السيبراني للموظف',2,'r',0,'أميّز رسائل الاحتيال وأحمي حساباتي وأجهزة العمل'],
+excel:['إكسل وتحليل البيانات',8,'r',0,'أنظم البيانات في جداول وأستخرج منها أرقاماً ورسوماً مفيدة'],
+iep:['الخطة التربوية الفردية',6,'t',1,'أكتب خطة فردية بأهداف قابلة للقياس وأراجعها بالبيانات'],
+structured:['التعليم المنظم',6,'t',0,'أنظم البيئة والجدول والمهام بصرياً لتسهيل الاستقلالية'],
+udl:['التصميم الشامل للتعلم',4,'t',0,'أصمم الدرس بطرق عرض ومشاركة متعددة تناسب الجميع'],
+assess:['التقييم التكويني وجمع البيانات',6,'t',0,'أجمع بيانات التقدم بانتظام وأتخذ قراري التعليمي بناءً عليها'],
+tools:['أدوات التقييم المتخصصة',8,'t',1,'أطبق أدوات التقييم المعتمدة في قسمي وأفسر نتائجها'],
+pbs:['الدعم السلوكي الإيجابي وإدارة السلوك',8,'t',1,'أحلل وظيفة السلوك وأضع خطة دعم إيجابية بدل العقاب'],
+visual:['الوسائل البصرية وتكييف المنهج',4,'t',0,'أكيّف المحتوى والوسائل حسب احتياج كل طالب'],
+family:['الشراكة مع الأسرة',3,'t',0,'أشرك الأسرة في الأهداف وأتواصل معها بانتظام وفاعلية'],
+classroom:['إدارة الصف الدامج',4,'t',0,'أدير الصف أو المجموعة بروتين واضح ومشاركة الجميع'],
+taskan:['تحليل المهمة والتلقين وتخفيفه',4,'t',0,'أقسم المهارة لخطوات وأستخدم التلقين ثم أسحبه تدريجياً'],
+functional:['القراءة والحساب الوظيفي',6,'t',0,'أعلّم القراءة والحساب المرتبطين بالحياة اليومية'],
+ei:['التدخل المبكر والتدريب القائم على الروتين',8,'k',0,'أدعم نمو الطفل من خلال الروتين اليومي للأسرة'],
+autism:['اضطراب طيف التوحد: فهم ودعم',8,'k',0,'أفهم خصائص طيف التوحد وأدعم التواصل والاستقلال دون فرض التشابه'],
+sign2:['لغة الإشارة الإماراتية — متقدم',20,'k',1,'أتواصل بلغة الإشارة بطلاقة في المواقف التعليمية والمهنية'],
+aac:['التواصل المعزز والبديل',6,'k',0,'أستخدم وسائل التواصل البديلة (صور، أجهزة، لوحات) مع المستفيدين'],
+at:['التقنيات المساندة',6,'k',0,'أعرف التقنيات المساندة المناسبة لكل احتياج وأدرّب عليها'],
+multi:['الإعاقات الشديدة والمتعددة والعناية بكرامة',6,'k',0,'أقدم العناية والدعم الحركي بأمان وكرامة وخصوصية'],
+syndromes:['المتلازمات النادرة',4,'k',1,'أعرف خصائص المتلازمات النادرة التي أتعامل معها وانعكاسها على الخدمة'],
+voc:['التهيئة المهنية والتوظيف الداعم',8,'k',0,'أحلل الوظائف وأهيئ المتدرب لسوق العمل وأتابعه بعد التوظيف'],
+selfadv:['المناصرة الذاتية',3,'k',0,'أدرّب المستفيد على التعبير عن رأيه واختياراته والدفاع عن حقوقه'],
+inclusion:['الدمج المدرسي والانتقال',4,'k',0,'أخطط لانتقال المستفيد ودمجه في المدرسة أو المجتمع وأتابعه'],
+sensory:['الاحتياجات الحسية',4,'k',0,'أفهم الاحتياجات الحسية وأنظم البيئة لتقليل الضغط الحسي'],
+casemgmt:['إدارة الحالة والإحالة',4,'k',0,'أدير ملف الحالة وأنسق مع الأقسام والجهات الخارجية للإحالة'],
+psysupport:['الدعم النفسي للأسر',6,'k',0,'أقدم دعماً نفسياً واجتماعياً للأسر وقت الضغوط'],
+interp:['أخلاقيات الترجمة ومصطلحات المناهج بالإشارة',8,'k',0,'أترجم بدقة وحياد وأعرف مصطلحات المواد الدراسية بالإشارة'],
+clinical:['الممارسة العلاجية المبنية على الدليل',6,'k',0,'أختار التدخل العلاجي بناءً على أحدث الأدلة وأقيس أثره'],
+deafcult:['ثقافة الصم والتعليم ثنائي اللغة',4,'k',0,'أفهم ثقافة الصم وأدعم التعليم بلغة الإشارة والعربية المكتوبة'],
+pm:['إدارة المشاريع',8,'d',0,'أخطط المشروع بمراحل ومسؤوليات ومواعيد وأتابع تنفيذه'],
+reports:['كتابة التقارير والمراسلات الرسمية',4,'d',0,'أكتب تقارير ومراسلات رسمية واضحة ومختصرة'],
+service:['خدمة المتعاملين بأسلوب دامج',3,'d',0,'أخدم الأسر والمراجعين باحترافية وأراعي احتياجات الوصول'],
+hr:['أنظمة الموارد البشرية والأداء',4,'d',0,'أعرف إجراءات الموارد البشرية والتقييم والإجازات وأطبقها'],
+procure:['المشتريات والعقود وإدارة الأصول',4,'d',0,'أتابع طلبات الشراء والعقود والأصول وفق الإجراءات'],
+photo:['التصوير والإضاءة والصوت',8,'d',0,'أصور وأضيء وأسجل الصوت باحترافية في الفعاليات والمقابلات'],
+edit:['المونتاج والموشن جرافيك',12,'d',0,'أحرر الفيديو وأضيف الحركة والترجمة بجودة احترافية'],
+content:['المحتوى الميسر والكتابة الإعلامية',4,'d',0,'أكتب محتوى إعلامياً ميسراً وأضيف نصوصاً مصاحبة ولغة إشارة'],
+mediarights:['حقوق الصور والموسيقى والموافقات',2,'d',0,'أعرف حقوق الاستخدام وموافقات التصوير خاصة مع الأطفال'],
+lead:['قيادة الفرق والتحفيز',8,'q',0,'أقود فريقي بأهداف واضحة وأحفّزه وأوزع المهام بعدالة'],
+coach:['التوجيه والإرشاد المهني للموظفين',6,'q',0,'أعطي ملاحظات بنّاءة وأتابع تطوير كل موظف عندي'],
+change:['إدارة التغيير والتحسين المستمر',6,'q',0,'أقود التغيير في قسمي وأحسّن الإجراءات باستمرار'],
+kpi:['قياس الأداء والمؤشرات',6,'q',0,'أحدد مؤشرات أداء لقسمي وأتابعها وأبني عليها قرارات'],
+decision:['اتخاذ القرار المبني على البيانات',4,'q',0,'أعتمد على البيانات والأدلة في قراراتي لا على الانطباع'],
+strategy:['التخطيط الاستراتيجي والحوكمة',8,'q',0,'أربط خطة قسمي باستراتيجية المدينة وأطبق الحوكمة'],
+quality:['الجودة والاعتماد المؤسسي',6,'q',0,'أعرف معايير الاعتماد والجودة وأجهز قسمي للتدقيق']
+};
+const COMMON=['rights','protect','privacy','safety','inccomm','access','ai','digital','cyber'];
+
+/* ===== الفئات الوظيفية ===== */
+const FAM=[
+['teacher','معلم أو معلم تربية خاصة','تعليم وتأهيل الطلبة والمستفيدين',['iep','structured','udl','assess','pbs','visual','family','classroom','taskan']],
+['eiS','معلم أو اختصاصي تدخل مبكر','أطفال من الولادة إلى 5 سنوات وأسرهم',['ei','assess','tools','family','aac','sensory','inclusion']],
+['assist','مساعد معلم أو رعاية','دعم الطلبة في الصف والعناية اليومية',['taskan','pbs','visual','multi','sensory','classroom']],
+['therapy','اختصاصي علاجي','نطق، وظيفي، طبيعي، سمعيات',['clinical','tools','assess','aac','at','family','syndromes']],
+['psych','اختصاصي نفسي أو اجتماعي','تقييم ودعم وإدارة حالة',['casemgmt','psysupport','tools','family','pbs','syndromes']],
+['interp','مترجم لغة إشارة','الترجمة في الصفوف والاجتماعات',['sign2','interp','deafcult','content']],
+['vocS','مدرب مهني أو اختصاصي توظيف','التأهيل المهني والتوظيف',['voc','taskan','selfadv','assess','pbs']],
+['admin','إداري أو خدمات مساندة','موارد بشرية، مالية، نظم، تسجيل، مرافق',['reports','service','excel','pm','hr','procure']],
+['media','إعلام واتصال مؤسسي','تصوير، مونتاج، تصميم، محتوى',['photo','edit','content','mediarights','pm','reports']],
+['other','وظيفة أخرى','',['reports','service','pm','excel']]
+];
+const famById=Object.fromEntries(FAM.map(f=>[f[0],f]));
+
+/* ===== الإدارات والمراكز: [المعرف، الاسم، دورات إضافية خاصة بها] ===== */
+const DEP=[
+['gm','الإدارة العامة والسكرتاريا التنفيذية',[]],
+['comm','الاتصال المؤسسي',[]],
+['hrD','الموارد البشرية',['hr']],
+['fin','المالية والمشتريات',['procure','excel']],
+['it','نظم المعلومات',['cyber']],
+['reg','التسجيل والمتابعة والخدمة الاجتماعية',['casemgmt','service']],
+['hs','الصحة والسلامة والمرافق والنقل',['safety','multi']],
+['qa','التخطيط والجودة',['kpi','quality']],
+['eiC','مركز التدخل المبكر',['ei','family']],
+['amal','مدرسة وروضة الأمل للصم',['sign2','deafcult']],
+['wafa','مدرسة الوفاء لتنمية القدرات',['functional','taskan','selfadv']],
+['aut','مركز الشارقة للتوحد',['autism','aac','sensory']],
+['sev','الإعاقات الشديدة والمتعددة',['multi','aac']],
+['mas','مسارات للتطوير والتمكين',['voc','selfadv']],
+['ther','مركز العلاج الطبيعي والوظيفي',['clinical']],
+['aud','مركز الشارقة للسمعيات',['clinical','at']],
+['atC','مركز التقنيات المساندة',['at','aac']],
+['inc','قسم الدمج',['inclusion','udl']],
+['ajad','أجاد للتدريب',['pm']],
+['oth','جهة أخرى',[]]
+];
+const depById=Object.fromEntries(DEP.map(d=>[d[0],d]));
+const SITES=['المقر الرئيسي','فرع خورفكان','فرع الذيد','فرع كلباء'];
+const LEVELS=[['f','تأسيسي','أقل من سنتين في هذا الدور',3],['p','ممارس','من سنتين إلى 5 سنوات',4],['a','متقدم','أكثر من 5 سنوات',4],['x','خبير ومرجع','يرجع لك الزملاء في تخصصك',4]];
+const LEADS=[['0','لا أشرف على موظفين'],['1','مشرف أو منسق فريق'],['2','رئيس قسم أو مدير مركز أو مدرسة'],['3','إدارة عليا']];
+const MODES=['حضوري','عن بعد','مدمج','تعلم ذاتي بالمنصة'];
+const TIMES=['ضمن الدوام','بعد الدوام','أي وقت'];
+const SCALE=['لا أعرفها','أعرف الأساسيات','أطبقها بمساعدة','أطبقها باستقلال','أتقنها وأقدر أدرّبها'];
+
+/* ===== المحرك الذكي: يحدد الأسئلة ويحسب الفجوة والأولوية ===== */
+function roleList(r){
+  const s=new Set([...(famById[r.fam]?.[3]||[]),...(depById[r.dept]?.[2]||[])]);
+  COMMON.forEach(c=>s.delete(c));
+  return [...s].filter(c=>C[c]&&C[c][2]!=='q');
+}
+function leadList(r){
+  if(!r.lead||r.lead==='0')return [];
+  return r.lead>='2'?['lead','coach','change','kpi','decision','strategy','quality']:['lead','coach','change','decision'];
+}
+const lvl=r=>LEVELS.find(l=>l[0]===r.level)||LEVELS[1];
+function target(id,r){return C[id][2]==='m'?4:(C[id][2]==='q'&&r.lead>='2'?4:lvl(r)[3])}
+function plan(r){
+  const items=[],strong=[];
+  const ids=[...COMMON,...roleList(r),...leadList(r)];
+  ids.forEach(id=>{
+    const v=+(r.ratings||{})[id];if(!v)return;
+    const gap=target(id,r)-v;
+    if(gap>=1)items.push({id,v,gap,pri:gap>=2?2:1});
+    if(v===5)strong.push(id);
+  });
+  items.sort((a,b)=>b.pri-a.pri||TR[C[a.id][2]][1]-TR[C[b.id][2]][1]||b.gap-a.gap);
+  return {items,strong,hours:items.reduce((s,i)=>s+C[i.id][1],0),hi:items.filter(i=>i.pri===2).length};
+}
+function devTips(r,p){
+  const t=[],tr=new Set(p.items.filter(i=>i.pri===2).map(i=>C[i.id][2]));
+  if(tr.has('m'))t.push('ابدأ بالمسار الإلزامي المشترك خلال أول شهرين، فهو أساس السلامة والحقوق في العمل.');
+  if(tr.has('t')||tr.has('k'))t.push('بعد كل دورة تخصصية: طبّق مهارة واحدة مع مستفيد خلال أسبوعين، وناقش النتيجة مع مديرك أو زميل خبير.');
+  if(tr.has('q'))t.push('مسار القيادة: برنامج قيادي متدرج مع مرشد من الإدارة العليا، ومهمة قيادية حقيقية تقيس فيها أثرك.');
+  if(tr.has('r'))t.push('الجانب الرقمي: تدرّب على أداة واحدة وطبّقها على مهمة متكررة في عملك لتوفير الوقت.');
+  if(p.strong.length)t.push('عندك نقاط قوة تؤهلك تكون مدرباً داخلياً في: '+p.strong.map(i=>C[i][0]).join('، ')+'. رشّح نفسك لأجاد.');
+  if(!p.items.length)t.push('كفاءاتك تغطي متطلبات وظيفتك الحالية. الخطوة التالية: دورات متقدمة أو الإسهام في تدريب زملائك.');
+  t.push('القاعدة المعتمدة في التطوير: أغلب التعلم من الممارسة في العمل، ثم من التوجيه والزملاء، ثم من الدورات.');
+  return t;
+}
+
+/* ===== التخزين: جدول بيانات جوجل عبر رابط البرنامج النصي ===== */
+const API=window.AJAD_API||'';
+let canEdit=false,mine=null,rows=[],useSample=false,pass='';
+const LS='ajad-compass-local',LSID='ajad-compass-id';
+function lsGet(){try{return JSON.parse(localStorage.getItem(LS)||'null')}catch(e){return null}}
+function lsSet(v){try{localStorage.setItem(LS,JSON.stringify(v))}catch(e){}}
+function myId(){let id;try{id=localStorage.getItem(LSID)}catch(e){}
+  if(!id){id='e'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);try{localStorage.setItem(LSID,id)}catch(e){}}return id}
+async function call(body){
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
+  const j=await r.json();if(!j.ok)throw new Error(j.error||'خطأ');return j;
+}
+
+/* ===== التنقل ===== */
+function route(){
+  const h=(location.hash||'#home').slice(1);
+  const v=['home','survey','plan','dashboard'].includes(h)?h:'home';
+  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+  document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
+  if(v==='survey')renderStep();
+  if(v==='plan')renderPlan();
+  if(v==='dashboard')renderDash();
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+
+/* ===== الاستبيان ===== */
+let S={ratings:{}},step=0;
+function steps(){
+  const a=[['about','التعريف بنفسك'],['common','الأساسيات المشتركة لكل الموظفين'],['role','كفاءات وظيفتك وإدارتك']];
+  if(leadList(S).length)a.push(['lead','الكفاءات القيادية']);
+  a.push(['open','احتياجاتك بكلماتك'],['done','المراجعة والإرسال']);
+  return a;
+}
+function opts(list,val,ph){return '<option value="">'+ph+'</option>'+list.map(([id,t])=>`<option value="${id}"${val===id?' selected':''}>${esc(t)}</option>`).join('')}
+function chips(name,list,val){return '<div class="chips">'+list.map(x=>`<label><input type="radio" name="${name}" value="${x[0]}"${val===x[0]?' checked':''}><b>${esc(x[1])}</b>${x[2]?'<span>'+esc(x[2])+'</span>':''}</label>`).join('')+'</div>'}
+function rateBlock(ids){
+  return '<p class="legend5">قيّم نفسك بصدق: 1 لا أعرفها · 2 أعرف الأساسيات · 3 أطبقها بمساعدة · 4 أطبقها باستقلال · 5 أتقنها وأقدر أدرّبها. لا توجد إجابة خاطئة، والهدف خطة تناسبك.</p>'+
+  ids.map((id,n)=>`<fieldset class="rate"><legend><span class="tag">${esc(TR[C[id][2]][0])}</span>${n+1}. ${esc(C[id][4])}</legend><div class="scale">`+
+  SCALE.map((s,i)=>`<label><input type="radio" name="r_${id}" value="${i+1}"${+S.ratings[id]===i+1?' checked':''}><b>${i+1}</b>${esc(s)}</label>`).join('')+'</div></fieldset>').join('');
+}
+function renderStep(){
+  const st=steps();if(step>=st.length)step=st.length-1;
+  const [k,name]=st[step];
+  $('#prog').innerHTML=st.map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('');
+  $('#stepname').textContent=`الخطوة ${step+1} من ${st.length}: ${name}`;
+  let h='';
+  if(k==='about'){
+    h=`<h2>عرّف بنفسك</h2><p style="color:var(--mute)">هذه المعلومات تحدد الأسئلة اللي تناسب وظيفتك، فكل موظف تطلع له أسئلة مختلفة.</p>
+    <div class="grid2"><div><label class="f" for="q_name">الاسم</label><input type="text" id="q_name" value="${esc(S.name||'')}" autocomplete="name"></div>
+    <div><label class="f" for="q_emp">الرقم الوظيفي <small>(اختياري)</small></label><input type="text" id="q_emp" inputmode="numeric" value="${esc(S.emp||'')}"></div>
+    <div><label class="f" for="q_dept">الإدارة أو المركز أو المدرسة</label><select id="q_dept">${opts(DEP,S.dept,'اختر')}</select></div>
+    <div><label class="f" for="q_site">موقع العمل</label><select id="q_site">${opts(SITES.map(s=>[s,s]),S.site,'اختر')}</select></div>
+    <div><label class="f" for="q_title">المسمى الوظيفي</label><input type="text" id="q_title" value="${esc(S.title||'')}"></div></div>
+    <label class="f">فئتك الوظيفية</label>${chips('fam',FAM,S.fam)}
+    <label class="f">خبرتك في دورك الحالي</label>${chips('level',LEVELS,S.level)}
+    <label class="f">دورك القيادي</label>${chips('lead',LEADS,S.lead)}`;
+  }
+  if(k==='common')h='<h2>الأساسيات المشتركة</h2><p style="color:var(--mute)">كفاءات مطلوبة من كل موظف في المدينة بلا استثناء.</p>'+rateBlock(COMMON);
+  if(k==='role')h=`<h2>كفاءات وظيفتك</h2><p style="color:var(--mute)">مختارة لك حسب فئتك (${esc(famById[S.fam]?.[1]||'')}) وإدارتك (${esc(depById[S.dept]?.[1]||'')}).</p>`+rateBlock(roleList(S));
+  if(k==='lead')h='<h2>الكفاءات القيادية</h2><p style="color:var(--mute)">لأنك تشرف على موظفين، هذه كفاءات القيادة المناسبة لمستواك.</p>'+rateBlock(leadList(S));
+  if(k==='open'){
+    h=`<h2>احتياجاتك بكلماتك</h2>
+    <label class="f" for="q_ch">أكبر تحدٍّ يواجهك في عملك حالياً</label><textarea id="q_ch">${esc(S.challenge||'')}</textarea>
+    <label class="f" for="q_wish">مهارة أو دورة تتمنى تتعلمها <small>(حتى لو مو موجودة في الأسئلة)</small></label><textarea id="q_wish">${esc(S.wish||'')}</textarea>
+    <label class="f">طريقة التدريب اللي تناسبك</label>${chips('mode',MODES.map(m=>[m,m]),S.mode)}
+    <label class="f">الوقت المناسب</label>${chips('time',TIMES.map(m=>[m,m]),S.time)}
+    <label class="f" for="q_teach">هل عندك خبرة تقدر تدرّب فيها زملاءك؟ <small>(اختياري)</small></label><input type="text" id="q_teach" value="${esc(S.teach||'')}">`;
+  }
+  if(k==='done'){
+    const p=plan(S);
+    h=`<h2>جاهز للإرسال</h2><p>أجبت عن ${Object.keys(S.ratings).length} كفاءة. النظام حدد لك <b>${p.items.length}</b> احتياجاً تدريبياً، منها <b style="color:var(--hi)">${p.hi}</b> بأولوية عالية.</p>
+    <p style="color:var(--mute)">بالإرسال، تحفظ إجاباتك ويطلع عليها فريق أجاد لتخطيط الدورات. تقدر ترجع وتعدّلها متى ما تبي.</p>`;
+  }
+  const last=k==='done';
+  h+=`<div class="err" id="err" role="alert"></div><div class="nav2">${step?'<button class="btn sec" id="back">السابق</button>':'<span></span>'}<button class="btn${last?' t':''}" id="next">${last?'إرسال واستلام خطتي':'التالي'}</button></div>`;
+  $('#survey').innerHTML=h;
+}
+function collect(){
+  const v=id=>($('#'+id)?.value||'').trim(), r=n=>document.querySelector(`input[name="${n}"]:checked`)?.value;
+  const k=steps()[step][0];
+  if(k==='about'){Object.assign(S,{name:v('q_name'),emp:v('q_emp'),dept:v('q_dept'),site:v('q_site'),title:v('q_title'),fam:r('fam')||S.fam,level:r('level')||S.level,lead:r('lead')||S.lead});
+    if(!S.name||!S.dept||!S.site||!S.fam||!S.level||!S.lead)return 'كمّل الاسم والإدارة والموقع والفئة والخبرة والدور القيادي.';}
+  if(['common','role','lead'].includes(k)){
+    const ids=k==='common'?COMMON:k==='role'?roleList(S):leadList(S);
+    ids.forEach(id=>{const x=r('r_'+id);if(x)S.ratings[id]=+x});
+    const miss=ids.filter(id=>!S.ratings[id]).length;
+    if(miss)return `باقي ${miss} عبارة بدون تقييم.`;
+  }
+  if(k==='open')Object.assign(S,{challenge:v('q_ch'),wish:v('q_wish'),teach:v('q_teach'),mode:r('mode')||S.mode,time:r('time')||S.time});
+  return '';
+}
+$('#survey').addEventListener('click',async e=>{
+  if(e.target.id==='back'){collect();step--;renderStep();scrollTo(0,0)}
+  if(e.target.id==='next'){
+    const er=collect();if(er){$('#err').textContent=er;return}
+    if(steps()[step][0]==='done'){e.target.disabled=true;e.target.textContent='جاري الحفظ…';await save();location.hash='#plan';return}
+    step++;renderStep();scrollTo(0,0);
+  }
+});
+async function save(){
+  // نحذف التقييمات اللي ما تخص الوظيفة الحالية (لو غيّر فئته)
+  const keep=new Set([...COMMON,...roleList(S),...leadList(S)]);
+  const ratings={};Object.keys(S.ratings).forEach(k=>{if(keep.has(k))ratings[k]=S.ratings[k]});
+  const now=new Date();
+  const d={name:S.name,emp:S.emp||'',dept:S.dept,site:S.site,title:S.title||'',fam:S.fam,level:S.level,lead:S.lead,ratings,challenge:S.challenge||'',wish:S.wish||'',teach:S.teach||'',mode:S.mode||'',time:S.time||'',at:now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0')};
+  S.ratings=ratings;mine=d;lsSet(d);
+  if(!API){mine._local=1;return}
+  const p=plan(d);
+  try{await call({action:'save',id:myId(),data:d,hi:p.items.filter(i=>i.pri===2).map(i=>C[i.id][0]).join('، '),md:p.items.filter(i=>i.pri===1).map(i=>C[i.id][0]).join('، '),hours:p.hours,
+    labels:{dept:depById[d.dept]?.[1]||'',fam:famById[d.fam]?.[1]||'',level:lvl(d)[1],lead:(LEADS.find(l=>l[0]===d.lead)||[])[1]||''}})}
+  catch(err){mine._err=1}
+}
+
+/* ===== الخطة الفردية ===== */
+function courseCard(it){
+  const c=C[it.id];
+  return `<div class="course${it.pri===2?' h':''}"><h4>${esc(c[0])}</h4><div class="meta"><span class="pill ${it.pri===2?'h':'m'}">${it.pri===2?'أولوية عالية':'أولوية متوسطة'}</span><span class="pill">${esc(TR[c[2]][0])}</span><span class="pill">${c[1]} ساعات</span>${c[3]?'<span class="pill t">متوفرة في أجاد</span>':''}</div></div>`;
+}
+function planHTML(r,own){
+  const p=plan(r);
+  const groups=[[2,'الأولوية العالية: ابدأ بها'],[1,'الأولوية المتوسطة: خلال السنة']];
+  return `<div class="planhead"><div><span class="pill">${esc(depById[r.dept]?.[1]||'')}</span><h2>${own?'خطة تطويرك':'خطة '+esc(r.name)}</h2><p style="color:var(--mute);margin:0">${esc(r.title||famById[r.fam]?.[1]||'')} · ${esc(lvl(r)[1])} · ${esc((LEADS.find(l=>l[0]===r.lead)||[])[1]||'')}</p></div>${own?'<a class="btn sec" href="#survey" style="text-decoration:none;display:inline-flex;align-items:center">تعديل إجاباتي</a>':''}</div>
+  <div class="kpis"><div class="kpi hi"><b>${p.hi}</b><span>احتياج بأولوية عالية</span></div><div class="kpi"><b>${p.items.length-p.hi}</b><span>احتياج بأولوية متوسطة</span></div><div class="kpi"><b>${p.hours}</b><span>ساعة تدريبية مقترحة</span></div><div class="kpi t"><b>${p.strong.length}</b><span>نقطة قوة تقدر تدرّبها</span></div></div>
+  ${[[p.items.slice(0,6),'المرحلة الأولى: أول 3 أشهر'],[p.items.slice(6,14),'المرحلة الثانية: من 3 إلى 6 أشهر'],[p.items.slice(14),'المرحلة الثالثة: خلال السنة']].map(([l,t])=>l.length?`<h3 class="sec">${t}</h3><div class="courses">${l.map(courseCard).join('')}</div>`:'').join('')}
+  <h3 class="sec">التطوير العملي المقترح</h3><div class="dev"><ul>${devTips(r,p).map(t=>'<li>'+esc(t)+'</li>').join('')}</ul></div>`;
+}
+function renderPlan(){
+  const b=$('#planBox');
+  if(!mine){b.innerHTML='<div class="empty" style="margin-top:28px"><h3>ما عندك خطة للحين</h3><p>جاوب على الاستبيان وتطلع لك خطتك فوراً.</p><a class="cta" href="#survey" style="color:#12062a">ابدأ الاستبيان</a></div>';return}
+  let warn='';
+  if(mine._local)warn='<div class="saved">نسخة تجريبية: الخطة محفوظة على جهازك فقط ولم تُرسل لأجاد بعد.</div>';
+  if(mine._err)warn='<div class="saved">ما قدرنا نرسل إجاباتك لأجاد. تأكد من الاتصال وارجع أرسلها من «تعديل إجاباتي».</div>';
+  b.innerHTML=warn+planHTML(mine,true)+'<div style="height:30px"></div>';
+}
+
+/* ===== بيانات تجريبية للوحة ===== */
+function sampleRows(){
+  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,pick=a=>a[Math.floor(rnd()*a.length)];
+  const names=['مريم','فاطمة','عائشة','شيخة','موزة','حصة','نورة','سارة','آمنة','ليلى','خالد','أحمد','محمد','سعيد','راشد','عمر','يوسف','حمد','سلطان','ماجد'],fams=['ال علي','الشامسي','النقبي','الكتبي','المرزوقي','الحمادي','الزعابي','السويدي'];
+  const plan=[['aut','teacher'],['aut','assist'],['wafa','teacher'],['wafa','assist'],['amal','teacher'],['amal','interp'],['eiC','eiS'],['eiC','therapy'],['mas','vocS'],['ther','therapy'],['reg','psych'],['hrD','admin'],['fin','admin'],['comm','media'],['it','admin'],['sev','assist'],['inc','teacher'],['atC','therapy']];
+  const ch=['ضغط الحصص وما في وقت أحضّر وسائل لكل طالب','التعامل مع نوبات السلوك الصعبة داخل الصف','التواصل مع أسر ما تتابع الخطة في البيت','كتابة أهداف قابلة للقياس في الخطة الفردية','الأنظمة الإلكترونية الجديدة تأخذ وقت','قيادة فريق كبير بخبرات مختلفة','ما أعرف أستخدم الذكاء الاصطناعي بشكل آمن','الترجمة في المواد العلمية بمصطلحات غير موحدة','متابعة المتدربين بعد التوظيف'];
+  const wi=['دورة في التواصل البديل بالأجهزة اللوحية','لغة الإشارة المتقدمة','تحليل البيانات بالإكسل','الإسعافات الأولية','إدارة الوقت','كتابة التقارير','الذكاء الاصطناعي لتحضير الدروس','التصوير بالجوال باحتراف','التعامل مع ضغوط العمل'];
+  return Array.from({length:52},(_,i)=>{
+    const [dept,fam]=pick(plan),lead=rnd()<.15?(rnd()<.4?'2':'1'):'0';
+    const r={id:'s'+i,name:pick(names)+' '+pick(fams),dept,fam,site:rnd()<.8?SITES[0]:pick(SITES),level:pick(LEVELS)[0],lead,mode:pick(MODES),time:pick(TIMES),challenge:rnd()<.7?pick(ch):'',wish:rnd()<.6?pick(wi):'',teach:'',ratings:{},at:'2026-12-1'+Math.floor(rnd()*3)};
+    [...COMMON,...roleList(r),...leadList(r)].forEach(id=>{const base=C[id][2]==='m'?3.2:C[id][2]==='q'?2.6:C[id][2]==='r'?2.7:3.1;r.ratings[id]=Math.max(1,Math.min(5,Math.round(base+(rnd()-.5)*3)))});
+    return r;
+  });
+}
+
+/* ===== التحليل ===== */
+function analyze(list){
+  const per={},dm={},lv={L:{n:0},N:{n:0}},trainers={};
+  Object.keys(C).forEach(id=>per[id]={hi:[],md:[]});
+  list.forEach(r=>{
+    const p=plan(r);
+    p.items.forEach(i=>(i.pri===2?per[i.id].hi:per[i.id].md).push(r));
+    p.strong.forEach(id=>(trainers[id]=trainers[id]||[]).push(r));
+    const d=dm[r.dept]=dm[r.dept]||{n:0};d.n++;
+    const g=lv[r.lead&&r.lead!=='0'?'L':'N'];g.n++;
+    const ht=new Set(p.items.filter(i=>i.pri===2).map(i=>C[i.id][2]));
+    ht.forEach(t=>{d[t]=(d[t]||0)+1;g[t]=(g[t]||0)+1});
+  });
+  const demand=Object.keys(C).map(id=>({id,hi:per[id].hi,md:per[id].md,n:per[id].hi.length+per[id].md.length})).filter(x=>x.n).sort((a,b)=>b.hi.length-a.hi.length||b.n-a.n);
+  return {demand,dm,lv,trainers,need:list.filter(r=>plan(r).hi>0).length};
+}
+function cohorts(x){
+  const ppl=[...x.hi,...x.md],out=[];
+  for(let i=0;i<ppl.length;i+=20)out.push(ppl.slice(i,i+20));
+  return out.map((g,i)=>{
+    const m={};g.forEach(r=>{if(r.mode)m[r.mode]=(m[r.mode]||0)+1});
+    const best=Object.entries(m).sort((a,b)=>b[1]-a[1])[0];
+    return `<h5>الدفعة ${i+1}: ${g.length} موظف${best?' · الأغلب يفضّل: '+esc(best[0]):''}</h5><div>${g.map(r=>esc(r.name)+' ('+esc(depById[r.dept]?.[1]||'')+')').join('، ')}</div>`;
+  }).join('');
+}
+function renderDash(){
+  const box=$('#dash');
+  if(!canEdit){box.innerHTML=`<form class="panel" id="login" style="max-width:460px;margin:40px auto"><h2>لوحة فريق أجاد</h2><p style="color:var(--mute)">${API?'أدخل كلمة السر الخاصة بفريق أجاد.':'النسخة التجريبية: اضغط دخول لعرض اللوحة ببيانات تجريبية.'}</p>
+  ${API?'<label class="f" for="pw">كلمة السر</label><input type="text" id="pw" autocomplete="off" style="-webkit-text-security:disc">':''}<div class="err" id="lerr" role="alert"></div><button class="btn" style="width:100%">دخول</button></form>`;return}
+  const list=useSample?sampleRows():rows;
+  const head=`<div class="dhead"><div><h2>لوحة أجاد</h2><span style="color:var(--mute)">تحليل الاحتياجات التدريبية لكل الإدارات</span></div><div class="tools">
+  <label class="switch"><input type="checkbox" id="sampleT"${useSample?' checked':''}> عرض بيانات تجريبية</label>
+  <button class="btn sec" id="copyCsv">نسخ الجدول للإكسل</button>${API&&!useSample?'<button class="btn sec" id="refresh">تحديث</button>':''}<button class="btn t" id="aiBtn"${list.length?'':' disabled'}>نسخ ملخص للتحليل الذكي</button></div></div>
+  ${useSample?'<p class="sample">بيانات تجريبية للعرض فقط (52 موظفاً وهمياً) — لا تمثل موظفين حقيقيين.</p>':''}`;
+  if(!list.length){box.innerHTML=head+'<div class="empty"><h3>ما وصلت أي إجابة للحين</h3><p>أول ما يبدأ الموظفون بالاستبيان تظهر التحليلات هنا مباشرة. فعّل «عرض بيانات تجريبية» عشان تشوف شكل اللوحة.</p></div>';return}
+  const A=analyze(list),build=A.demand.filter(x=>!C[x.id][3]&&x.hi.length>=2);
+  const max=Math.max(...A.demand.map(x=>x.n));
+  const trk=Object.keys(TR).sort((a,b)=>TR[a][1]-TR[b][1]);
+  const pct=(a,b)=>b?Math.round(a/b*100):0;
+  box.innerHTML=head+`
+  <div class="kpis"><div class="kpi"><b>${list.length}</b><span>موظف أجاب</span></div><div class="kpi hi"><b>${A.need}</b><span>يحتاج تطويراً بأولوية عالية</span></div><div class="kpi"><b>${A.demand.length}</b><span>دورة مطلوبة</span></div><div class="kpi t"><b>${build.length}</b><span>دورة غير متوفرة يُقترح بناؤها</span></div></div>
+  <h3 class="sec">الدورات الأكثر طلباً <small style="font-size:14px;color:var(--mute);font-weight:400">اضغط على الدورة لترى الدفعات المقترحة</small></h3>
+  <div class="bars" id="bars">${A.demand.slice(0,18).map(x=>`<div class="bar" data-id="${x.id}" tabindex="0" role="button" aria-expanded="false"><div class="nm">${esc(C[x.id][0])}<small><span class="pill${C[x.id][3]?' t':''}" style="font-size:11px">${C[x.id][3]?'متوفرة في أجاد':'تحتاج بناء'}</span> ${esc(TR[C[x.id][2]][0])}</small></div><div class="track"><i class="h" style="width:${x.hi.length/max*100}%"></i><i class="m" style="width:${x.md.length/max*100}%"></i></div><div class="ct">${x.n}</div></div>`).join('')}</div>
+  <p style="font-size:13px;color:var(--mute)"><span style="color:var(--hi)">■</span> أولوية عالية &nbsp; <span style="color:var(--md)">■</span> أولوية متوسطة</p>
+  <h3 class="sec">خريطة الاحتياج حسب الإدارة <small style="font-size:14px;color:var(--mute);font-weight:400">نسبة الموظفين الذين لديهم فجوة عالية في كل مسار</small></h3>
+  <div class="scroll"><table><thead><tr><th>الإدارة</th><th>العدد</th>${trk.map(t=>'<th>'+esc(TR[t][0])+'</th>').join('')}</tr></thead><tbody>${Object.entries(A.dm).sort((a,b)=>b[1].n-a[1].n).map(([d,v])=>`<tr><td>${esc(depById[d]?.[1]||d)}</td><td class="c">${v.n}</td>${trk.map(t=>{const p=pct(v[t]||0,v.n);return `<td class="c" style="background:color-mix(in srgb,var(--hi) ${Math.round(p*.7)}%,transparent);${p>55?'color:#fff':''}">${p?p+'%':'—'}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>
+  <div class="two" style="margin-top:22px">
+  <div class="box"><h4>القياديون مقابل بقية الموظفين</h4><p style="font-size:13px;color:var(--mute);margin-top:0">نسبة من لديه فجوة عالية · <span style="color:var(--p)">■</span> قياديون (${A.lv.L.n}) <span style="color:var(--t)">■</span> غير قياديين (${A.lv.N.n})</p>
+  ${trk.map(t=>`<div class="lv"><span>${esc(TR[t][0])}</span><div><div class="track"><i class="a" style="width:${pct(A.lv.L[t]||0,A.lv.L.n)}%"></i></div><div class="track" style="margin-top:3px"><i class="b" style="width:${pct(A.lv.N[t]||0,A.lv.N.n)}%"></i></div></div></div>`).join('')}</div>
+  <div class="box"><h4>دورات يُقترح بناؤها</h4>${build.length?'<ul>'+build.slice(0,10).map(x=>`<li><b>${esc(C[x.id][0])}</b>: ${x.hi.length+x.md.length} موظف — ${A.trainers[x.id]?.length?'بناء داخلي، يوجد '+A.trainers[x.id].length+' مدرب داخلي محتمل':'بالشراكة مع جهة متخصصة'}</li>`).join('')+'</ul>':'<p>كل الدورات المطلوبة بأولوية عالية متوفرة.</p>'}</div>
+  </div>
+  <h3 class="sec">مدربون داخليون محتملون <small style="font-size:14px;color:var(--mute);font-weight:400">موظفون قيّموا أنفسهم بالإتقان والقدرة على التدريب</small></h3>
+  <div class="box">${Object.keys(A.trainers).length?'<ul>'+Object.entries(A.trainers).sort((a,b)=>b[1].length-a[1].length).slice(0,12).map(([id,l])=>`<li><b>${esc(C[id][0])}</b>: ${l.slice(0,6).map(r=>esc(r.name)).join('، ')}${l.length>6?' و'+(l.length-6)+' آخرين':''}</li>`).join('')+'</ul>':'<p>لا يوجد بعد.</p>'}</div>
+  <h3 class="sec">ماذا كتب الموظفون</h3>
+  <div class="quotes">${list.filter(r=>r.challenge||r.wish).slice(0,12).map(r=>`<div>${r.challenge?'<b>التحدي:</b> '+esc(r.challenge)+'<br>':''}${r.wish?'<b>يتمنى:</b> '+esc(r.wish):''}<small>${esc(famById[r.fam]?.[1]||'')} · ${esc(depById[r.dept]?.[1]||'')}</small></div>`).join('')}</div>
+    <h3 class="sec">الموظفون</h3>
+  <input type="text" id="search" placeholder="ابحث بالاسم أو الإدارة" aria-label="بحث" style="margin-bottom:10px">
+  <div class="scroll"><table class="stack"><thead><tr><th>الاسم</th><th>الإدارة</th><th>الفئة</th><th>المستوى</th><th>عالية</th><th>متوسطة</th><th>الساعات</th></tr></thead><tbody id="emps"></tbody></table></div>
+  <div style="height:40px"></div>`;
+  window._list=list;renderEmps('');
+}
+function renderEmps(q){
+  const list=(window._list||[]).filter(r=>!q||(r.name+(depById[r.dept]?.[1]||'')).includes(q));
+  $('#emps').innerHTML=list.map((r,i)=>{const p=plan(r);return `<tr data-i="${(window._list).indexOf(r)}" tabindex="0"><td><b>${esc(r.name)}</b></td><td>${esc(depById[r.dept]?.[1]||'')}</td><td>${esc(famById[r.fam]?.[1]||'')}</td><td>${esc(lvl(r)[1])}</td><td class="c" style="color:var(--hi)">${p.hi}</td><td class="c">${p.items.length-p.hi}</td><td class="c">${p.hours}</td></tr>`}).join('');
+}
+async function loadRows(){
+  const j=await call({action:'list',pass});rows=j.rows||[];
+}
+$('#dash').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!API){canEdit=true;useSample=true;renderDash();return}
+  pass=$('#pw').value.trim();const btn=e.target.querySelector('button');btn.disabled=true;btn.textContent='جاري التحقق…';
+  try{await loadRows();canEdit=true;try{sessionStorage.setItem('ajad-pass',pass)}catch(x){}renderDash()}
+  catch(err){$('#lerr').textContent=err.message==='كلمة السر غير صحيحة'?err.message:'تعذر الاتصال: '+err.message;btn.disabled=false;btn.textContent='دخول'}
+});
+$('#dash').addEventListener('input',e=>{if(e.target.id==='search')renderEmps(e.target.value.trim())});
+$('#dash').addEventListener('change',e=>{if(e.target.id==='sampleT'){useSample=e.target.checked;renderDash()}});
+function openBar(el){
+  const nx=el.nextElementSibling;
+  if(nx&&nx.classList.contains('cohorts')){nx.remove();el.setAttribute('aria-expanded','false');return}
+  const x=analyze(window._list).demand.find(d=>d.id===el.dataset.id);
+  const div=document.createElement('div');div.className='cohorts';div.innerHTML=cohorts(x);el.after(div);el.setAttribute('aria-expanded','true');
+}
+$('#dash').addEventListener('keydown',e=>{if(e.key==='Enter'){const b=e.target.closest('.bar');if(b)openBar(b);const tr=e.target.closest('#emps tr');if(tr)openEmp(tr)}});
+function openEmp(tr){$('#modalBox').innerHTML='<div style="text-align:end;margin-top:10px"><button class="btn sec" id="closeM">إغلاق</button></div>'+planHTML(window._list[+tr.dataset.i],false);$('#modal').classList.add('on');$('#closeM').focus()}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='closeM'||e.target.id==='modal')$('#modal').classList.remove('on')});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').classList.remove('on')});
+$('#dash').addEventListener('click',async e=>{
+  const b=e.target.closest('.bar');if(b){openBar(b);return}
+  const tr=e.target.closest('#emps tr');if(tr){openEmp(tr);return}
+  if(e.target.id==='copyCsv'){
+    const L=[['الاسم','الرقم الوظيفي','الإدارة','الموقع','الفئة','المستوى','الدور القيادي','أولوية عالية','أولوية متوسطة','الساعات','طريقة التدريب']];
+    window._list.forEach(r=>{const p=plan(r);L.push([r.name,r.emp||'',depById[r.dept]?.[1]||'',r.site||'',famById[r.fam]?.[1]||'',lvl(r)[1],(LEADS.find(l=>l[0]===r.lead)||[])[1]||'',p.items.filter(i=>i.pri===2).map(i=>C[i.id][0]).join(' | '),p.items.filter(i=>i.pri===1).map(i=>C[i.id][0]).join(' | '),p.hours,r.mode||''])});
+    try{await navigator.clipboard.writeText(L.map(r=>r.map(c=>String(c).replace(/\t|\n/g,' ')).join('\t')).join('\n'));e.target.textContent='تم النسخ ✓'}catch(err){e.target.textContent='النسخ غير متاح هنا'}
+    setTimeout(()=>e.target.textContent='نسخ الجدول للإكسل',2500);
+  }
+  if(e.target.id==='aiBtn'){try{await navigator.clipboard.writeText(aiPrompt());e.target.textContent='تم النسخ ✓ الصقه في المحادثة'}catch(err){e.target.textContent='النسخ غير متاح هنا'}setTimeout(()=>e.target.textContent='نسخ ملخص للتحليل الذكي',3500)}
+  if(e.target.id==='refresh'){e.target.textContent='جاري التحديث…';try{await loadRows()}catch(err){}renderDash()}
+});
+
+/* ===== ملخص للتحليل الذكي: يُنسخ ويُلصق في المحادثة ===== */
+function aiPrompt(){
+  const list=window._list,A=analyze(list);
+  const data={عدد_المستجيبين:list.length,يحتاجون_تطويرا_عاليا:A.need,
+    الدورات:A.demand.slice(0,25).map(x=>({دورة:C[x.id][0],مسار:TR[C[x.id][2]][0],متوفرة_في_أجاد:!!C[x.id][3],عالية:x.hi.length,متوسطة:x.md.length,مدربون_داخليون_محتملون:(A.trainers[x.id]||[]).length})),
+    الإدارات:Object.entries(A.dm).map(([d,v])=>({إدارة:depById[d]?.[1],عدد:v.n,فجوات_عالية_حسب_المسار:Object.fromEntries(Object.keys(TR).map(t=>[TR[t][0],v[t]||0]))})),
+    القياديون:{عدد:A.lv.L.n,فجوات:Object.fromEntries(Object.keys(TR).map(t=>[TR[t][0],A.lv.L[t]||0]))},
+    تفضيلات_الطريقة:list.reduce((m,r)=>(r.mode&&(m[r.mode]=(m[r.mode]||0)+1),m),{}),
+    كلام_الموظفين:list.filter(r=>r.challenge||r.wish).slice(0,70).map(r=>({فئة:famById[r.fam]?.[1],تحدي:r.challenge,يتمنى:r.wish}))};
+  return `حلّل نتائج استبيان الاحتياجات التدريبية لمركز أجاد (بدون أسماء) واكتب تقريراً تنفيذياً بالعربي: الخلاصة، أولويات الربع القادم، دفعات مقترحة بدمج احتياجات متقاربة، دورات جديدة يُقترح بناؤها ومع من، أنماط من كلام الموظفين، وتنبيهات للإدارة. اعتمد على الأرقام فقط.\n\n`+JSON.stringify(data);
+}
+
+/* ===== البداية ===== */
+const local=lsGet();if(local){mine=local;S={...local,ratings:{...local.ratings}}}
+try{pass=sessionStorage.getItem('ajad-pass')||''}catch(e){}
+if(pass&&API){loadRows().then(()=>{canEdit=true;if(location.hash==='#dashboard')renderDash()}).catch(()=>{pass=''})}
+route();
+}
+</script>
+</body>
+</html>
