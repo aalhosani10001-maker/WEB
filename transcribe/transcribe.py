@@ -18,10 +18,14 @@ if separate:  # عزل صوت المغني عن الموسيقى
     except Exception as e:
         print("separation failed:", e)
 from faster_whisper import WhisperModel
+import soundfile as sf, numpy as np
+def load(a):
+    x, sr = sf.read(a, dtype='float32')
+    return x if x.ndim == 1 else x.mean(1)
 m = WhisperModel(model_name, device="cpu", compute_type="int8")
 res = {}
 for name, a in (("vocals", audio), ("mix", "mix.wav")) if audio != "mix.wav" else (("mix", "mix.wav"),):
-    segs, info = m.transcribe(a, language=lang, word_timestamps=True, beam_size=5,
+    segs, info = m.transcribe(load(a), language=lang, word_timestamps=True, beam_size=5,
                               condition_on_previous_text=False, temperature=0)
     lines, words = [], []
     for s in segs:
