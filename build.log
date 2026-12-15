@@ -1,0 +1,188 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild -project MansatiWidget.xcodeproj -target MansatiWidget -sdk iphoneos -configuration Release CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO ARCHS=arm64 build
+
+Build settings from command line:
+    ARCHS = arm64
+    CODE_SIGNING_ALLOWED = NO
+    CODE_SIGNING_REQUIRED = NO
+    SDKROOT = iphoneos18.5
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'MansatiWidget' in project 'MansatiWidget' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: f0bf98309824e8d119c5113edd27300a
+Build description path: /Users/runner/work/WEB/WEB/mansati-widget/build/XCBuildData/f0bf98309824e8d119c5113edd27300a.xcbuilddata
+CreateBuildDirectory /Users/runner/work/WEB/WEB/mansati-widget/build
+    cd /Users/runner/work/WEB/WEB/mansati-widget/MansatiWidget.xcodeproj
+    builtin-create-build-directory /Users/runner/work/WEB/WEB/mansati-widget/build
+
+ClangStatCache /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk /var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/C/com.apple.DeveloperTools/16.4-16F6/Xcode/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache
+    cd /Users/runner/work/WEB/WEB/mansati-widget/MansatiWidget.xcodeproj
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -o /var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/C/com.apple.DeveloperTools/16.4-16F6/Xcode/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache
+
+CreateBuildDirectory /Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos
+    cd /Users/runner/work/WEB/WEB/mansati-widget/MansatiWidget.xcodeproj
+    builtin-create-build-directory /Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos
+
+CreateBuildDirectory /Users/runner/work/WEB/WEB/mansati-widget/build/EagerLinkingTBDs/Release-iphoneos
+    cd /Users/runner/work/WEB/WEB/mansati-widget/MansatiWidget.xcodeproj
+    builtin-create-build-directory /Users/runner/work/WEB/WEB/mansati-widget/build/EagerLinkingTBDs/Release-iphoneos
+
+WriteAuxiliaryFile /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget-ec9e774d0481c1fa154997d5d8abbbec-VFS-iphoneos/all-product-headers.yaml
+    cd /Users/runner/work/WEB/WEB/mansati-widget/MansatiWidget.xcodeproj
+    write-file /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget-ec9e774d0481c1fa154997d5d8abbbec-VFS-iphoneos/all-product-headers.yaml
+
+WriteAuxiliaryFile /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget.SwiftFileList (in target 'MansatiWidget' from project 'MansatiWidget')
+    cd /Users/runner/work/WEB/WEB/mansati-widget
+    write-file /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget.SwiftConstValuesFileList (in target 'MansatiWidget' from project 'MansatiWidget')
+    cd /Users/runner/work/WEB/WEB/mansati-widget
+    write-file /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget_const_extract_protocols.json (in target 'MansatiWidget' from project 'MansatiWidget')
+    cd /Users/runner/work/WEB/WEB/mansati-widget
+    write-file /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget.LinkFileList (in target 'MansatiWidget' from project 'MansatiWidget')
+    cd /Users/runner/work/WEB/WEB/mansati-widget
+    write-file /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget-OutputFileMap.json (in target 'MansatiWidget' from project 'MansatiWidget')
+    cd /Users/runner/work/WEB/WEB/mansati-widget
+    write-file /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/MansatiWidget.hmap (in target 'MansatiWidget' from project 'MansatiWidget')
+    cd /Users/runner/work/WEB/WEB/mansati-widget
+    write-file /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/MansatiWidget.hmap
+
+WriteAuxiliaryFile /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/MansatiWidget.DependencyStaticMetadataFileList (in target 'MansatiWidget' from project 'MansatiWidget')
+    cd /Users/runner/work/WEB/WEB/mansati-widget
+    write-file /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/MansatiWidget.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/MansatiWidget.DependencyMetadataFileList (in target 'MansatiWidget' from project 'MansatiWidget')
+    cd /Users/runner/work/WEB/WEB/mansati-widget
+    write-file /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/MansatiWidget.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/MansatiWidget-project-headers.hmap (in target 'MansatiWidget' from project 'MansatiWidget')
+    cd /Users/runner/work/WEB/WEB/mansati-widget
+    write-file /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/MansatiWidget-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/MansatiWidget-own-target-headers.hmap (in target 'MansatiWidget' from project 'MansatiWidget')
+    cd /Users/runner/work/WEB/WEB/mansati-widget
+    write-file /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/MansatiWidget-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/MansatiWidget-generated-files.hmap (in target 'MansatiWidget' from project 'MansatiWidget')
+    cd /Users/runner/work/WEB/WEB/mansati-widget
+    write-file /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/MansatiWidget-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/MansatiWidget-all-target-headers.hmap (in target 'MansatiWidget' from project 'MansatiWidget')
+    cd /Users/runner/work/WEB/WEB/mansati-widget
+    write-file /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/MansatiWidget-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/MansatiWidget-all-non-framework-target-headers.hmap (in target 'MansatiWidget' from project 'MansatiWidget')
+    cd /Users/runner/work/WEB/WEB/mansati-widget
+    write-file /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/MansatiWidget-all-non-framework-target-headers.hmap
+
+MkDir /Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos/MansatiWidget.appex (in target 'MansatiWidget' from project 'MansatiWidget')
+    cd /Users/runner/work/WEB/WEB/mansati-widget
+    /bin/mkdir -p /Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos/MansatiWidget.appex
+
+ProcessInfoPlistFile /Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos/MansatiWidget.appex/Info.plist /Users/runner/work/WEB/WEB/mansati-widget/Widget/Info.plist (in target 'MansatiWidget' from project 'MansatiWidget')
+    cd /Users/runner/work/WEB/WEB/mansati-widget
+    builtin-infoPlistUtility /Users/runner/work/WEB/WEB/mansati-widget/Widget/Info.plist -producttype com.apple.product-type.app-extension -expandbuildsettings -format binary -platform iphoneos -requiredArchitecture arm64 -o /Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos/MansatiWidget.appex/Info.plist
+
+SwiftDriver MansatiWidget normal arm64 com.apple.xcode.tools.swift.compiler (in target 'MansatiWidget' from project 'MansatiWidget')
+    cd /Users/runner/work/WEB/WEB/mansati-widget
+    builtin-SwiftDriver -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name MansatiWidget -O -whole-module-optimization -enforce-exclusivity\=checked @/Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -target arm64-apple-ios17.0 -g -Xfrontend -serialize-debugging-options -application-extension -swift-version 5 -I /Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos -F /Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos -parse-as-library -c -num-threads 4 -Xcc -ivfsstatcache -Xcc /var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/C/com.apple.DeveloperTools/16.4-16F6/Xcode/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache -output-file-map /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget.swiftmodule -validate-clang-modules-once -clang-build-session-file /var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/C/org.llvm.clang/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/MansatiWidget-generated-files.hmap -Xcc -I/Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/MansatiWidget-own-target-headers.hmap -Xcc -I/Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/MansatiWidget-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/MansatiWidget-project-headers.hmap -Xcc -I/Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos/include -Xcc -I/Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget-Swift.h -working-directory /Users/runner/work/WEB/WEB/mansati-widget -no-emit-module-separately-wmo
+
+SwiftCompile normal arm64 Compiling\ MansatiWidget.swift /Users/runner/work/WEB/WEB/mansati-widget/Widget/MansatiWidget.swift (in target 'MansatiWidget' from project 'MansatiWidget')
+
+SwiftCompile normal arm64 /Users/runner/work/WEB/WEB/mansati-widget/Widget/MansatiWidget.swift (in target 'MansatiWidget' from project 'MansatiWidget')
+    cd /Users/runner/work/WEB/WEB/mansati-widget
+    
+
+SwiftDriver\ Compilation MansatiWidget normal arm64 com.apple.xcode.tools.swift.compiler (in target 'MansatiWidget' from project 'MansatiWidget')
+    cd /Users/runner/work/WEB/WEB/mansati-widget
+    builtin-Swift-Compilation -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name MansatiWidget -O -whole-module-optimization -enforce-exclusivity\=checked @/Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -target arm64-apple-ios17.0 -g -Xfrontend -serialize-debugging-options -application-extension -swift-version 5 -I /Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos -F /Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos -parse-as-library -c -num-threads 4 -Xcc -ivfsstatcache -Xcc /var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/C/com.apple.DeveloperTools/16.4-16F6/Xcode/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache -output-file-map /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget.swiftmodule -validate-clang-modules-once -clang-build-session-file /var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/C/org.llvm.clang/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/MansatiWidget-generated-files.hmap -Xcc -I/Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/MansatiWidget-own-target-headers.hmap -Xcc -I/Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/MansatiWidget-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/MansatiWidget-project-headers.hmap -Xcc -I/Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos/include -Xcc -I/Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget-Swift.h -working-directory /Users/runner/work/WEB/WEB/mansati-widget -no-emit-module-separately-wmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling MansatiWidget.swift (in target 'MansatiWidget' from project 'MansatiWidget')
+
+SwiftDriver\ Compilation\ Requirements MansatiWidget normal arm64 com.apple.xcode.tools.swift.compiler (in target 'MansatiWidget' from project 'MansatiWidget')
+    cd /Users/runner/work/WEB/WEB/mansati-widget
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name MansatiWidget -O -whole-module-optimization -enforce-exclusivity\=checked @/Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -target arm64-apple-ios17.0 -g -Xfrontend -serialize-debugging-options -application-extension -swift-version 5 -I /Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos -F /Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos -parse-as-library -c -num-threads 4 -Xcc -ivfsstatcache -Xcc /var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/C/com.apple.DeveloperTools/16.4-16F6/Xcode/SDKStatCaches.noindex/iphoneos18.5-22F76-a529daf784b3616c7c04a36aeb7f5c05.sdkstatcache -output-file-map /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget.swiftmodule -validate-clang-modules-once -clang-build-session-file /var/folders/kv/x00mssp103lc4kl5y1j8gn_h0000gn/C/org.llvm.clang/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/MansatiWidget-generated-files.hmap -Xcc -I/Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/MansatiWidget-own-target-headers.hmap -Xcc -I/Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/MansatiWidget-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/MansatiWidget-project-headers.hmap -Xcc -I/Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos/include -Xcc -I/Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget-Swift.h -working-directory /Users/runner/work/WEB/WEB/mansati-widget -no-emit-module-separately-wmo
+
+SwiftMergeGeneratedHeaders /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/DerivedSources/MansatiWidget-Swift.h /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget-Swift.h (in target 'MansatiWidget' from project 'MansatiWidget')
+    cd /Users/runner/work/WEB/WEB/mansati-widget
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget-Swift.h -o /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/DerivedSources/MansatiWidget-Swift.h
+
+Copy /Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos/MansatiWidget.swiftmodule/arm64-apple-ios.swiftmodule /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget.swiftmodule (in target 'MansatiWidget' from project 'MansatiWidget')
+    cd /Users/runner/work/WEB/WEB/mansati-widget
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget.swiftmodule /Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos/MansatiWidget.swiftmodule/arm64-apple-ios.swiftmodule
+
+Copy /Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos/MansatiWidget.swiftmodule/arm64-apple-ios.abi.json /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget.abi.json (in target 'MansatiWidget' from project 'MansatiWidget')
+    cd /Users/runner/work/WEB/WEB/mansati-widget
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget.abi.json /Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos/MansatiWidget.swiftmodule/arm64-apple-ios.abi.json
+
+Copy /Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos/MansatiWidget.swiftmodule/arm64-apple-ios.swiftdoc /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget.swiftdoc (in target 'MansatiWidget' from project 'MansatiWidget')
+    cd /Users/runner/work/WEB/WEB/mansati-widget
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget.swiftdoc /Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos/MansatiWidget.swiftmodule/arm64-apple-ios.swiftdoc
+
+Copy /Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos/MansatiWidget.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget.swiftsourceinfo (in target 'MansatiWidget' from project 'MansatiWidget')
+    cd /Users/runner/work/WEB/WEB/mansati-widget
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget.swiftsourceinfo /Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos/MansatiWidget.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo
+
+Ld /Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos/MansatiWidget.appex/MansatiWidget normal (in target 'MansatiWidget' from project 'MansatiWidget')
+    cd /Users/runner/work/WEB/WEB/mansati-widget
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0 -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk -Os -L/Users/runner/work/WEB/WEB/mansati-widget/build/EagerLinkingTBDs/Release-iphoneos -L/Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos -F/Users/runner/work/WEB/WEB/mansati-widget/build/EagerLinkingTBDs/Release-iphoneos -F/Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos -filelist /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget.LinkFileList -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/../../Frameworks -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget_lto.o -Xlinker -dependency_info -Xlinker /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget_dependency_info.dat -e _NSExtensionMain -fapplication-extension -fobjc-link-runtime -L/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget.swiftmodule -o /Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos/MansatiWidget.appex/MansatiWidget
+
+GenerateDSYMFile /Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos/MansatiWidget.appex.dSYM /Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos/MansatiWidget.appex/MansatiWidget (in target 'MansatiWidget' from project 'MansatiWidget')
+    cd /Users/runner/work/WEB/WEB/mansati-widget
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos/MansatiWidget.appex/MansatiWidget -o /Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos/MansatiWidget.appex.dSYM
+
+ExtractAppIntentsMetadata (in target 'MansatiWidget' from project 'MansatiWidget')
+    cd /Users/runner/work/WEB/WEB/mansati-widget
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name MansatiWidget --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.5.sdk --xcode-version 16F6 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.abdelaziz.mansati.widget --output /Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos/MansatiWidget.appex --target-triple arm64-apple-ios17.0 --binary-file /Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos/MansatiWidget.appex/MansatiWidget --dependency-file /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget_dependency_info.dat --stringsdata-file /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget.SwiftFileList --metadata-file-list /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/MansatiWidget.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/MansatiWidget.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/Objects-normal/arm64/MansatiWidget.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-15 20:09:01.656 appintentsmetadataprocessor[12430:32828] Starting appintentsmetadataprocessor export
+2026-12-15 20:09:01.873 appintentsmetadataprocessor[12430:32828] Writing Metadata.appintents
+2026-12-15 20:09:01.873 appintentsmetadataprocessor[12430:32828] Metadata root: /Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos/MansatiWidget.appex/Metadata.appintents
+
+AppIntentsSSUTraining (in target 'MansatiWidget' from project 'MansatiWidget')
+    cd /Users/runner/work/WEB/WEB/mansati-widget
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos/MansatiWidget.appex/Info.plist --temp-dir-path /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/ssu --bundle-id com.abdelaziz.mansati.widget --product-path /Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos/MansatiWidget.appex --extracted-metadata-path /Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos/MansatiWidget.appex/Metadata.appintents --metadata-file-list /Users/runner/work/WEB/WEB/mansati-widget/build/MansatiWidget.build/Release-iphoneos/MansatiWidget.build/MansatiWidget.DependencyMetadataFileList --archive-ssu-assets
+2026-12-15 20:09:01.977 appintentsnltrainingprocessor[12471:32916] Parsing options for appintentsnltrainingprocessor
+2026-12-15 20:09:01.981 appintentsnltrainingprocessor[12471:32916] Starting AppIntents SSU YAML Generation
+2026-12-15 20:09:02.048 appintentsnltrainingprocessor[12471:32916] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos/MansatiWidget.appex (in target 'MansatiWidget' from project 'MansatiWidget')
+    cd /Users/runner/work/WEB/WEB/mansati-widget
+    builtin-RegisterExecutionPolicyException /Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos/MansatiWidget.appex
+
+Touch /Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos/MansatiWidget.appex (in target 'MansatiWidget' from project 'MansatiWidget')
+    cd /Users/runner/work/WEB/WEB/mansati-widget
+    /usr/bin/touch -c /Users/runner/work/WEB/WEB/mansati-widget/build/Release-iphoneos/MansatiWidget.appex
+
+** BUILD SUCCEEDED **
+
