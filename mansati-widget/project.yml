@@ -14,13 +14,13 @@ targets:
         TARGETED_DEVICE_FAMILY: "1,2"
         CODE_SIGNING_ALLOWED: "NO"
         GENERATE_INFOPLIST_FILE: "NO"
-        MARKETING_VERSION: "3.9.2"
-        CURRENT_PROJECT_VERSION: "37"
+        MARKETING_VERSION: "3.9.3"
+        CURRENT_PROJECT_VERSION: "38"
     info:
       path: Widget/Info.plist
       properties:
         CFBundleDisplayName: منصّاتي
-        CFBundleShortVersionString: "3.9.2"
-        CFBundleVersion: "37"
+        CFBundleShortVersionString: "3.9.3"
+        CFBundleVersion: "38"
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension

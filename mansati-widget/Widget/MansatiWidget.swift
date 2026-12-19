@@ -20,6 +20,27 @@ struct Snap: Codable { var updated: Double; var mine: [Item]; var soon: [Item] }
 
 // التبادل مع التطبيق: بعد التوقيع الخارجي قد تتغير معرّفات المجموعة،
 // فنقرأ المسموح من ملف التوقيع ونستعمل كل القنوات: مجلدات المجموعات + سلسلة المفاتيح المشتركة
+// قراءة متسامحة للّقطة (لا تفشل لو اختلف نوع حقل)
+enum Diag { static var last = "" }
+func str(_ v: Any?) -> String? { if let s = v as? String { return s }; if let n = v as? NSNumber { return n.stringValue }; return nil }
+func parseItem(_ d: [String: Any]) -> Item? {
+    guard let id = str(d["id"]) else { return nil }
+    let eps = (d["unseen"] as? [[String: Any]])?.compactMap { e -> Ep? in
+        guard let i = str(e["id"]) else { return nil }
+        return Ep(id: i, code: str(e["code"]) ?? "")
+    }
+    return Item(id: id, title: str(d["title"]) ?? "", poster: str(d["poster"]), badge: str(d["badge"]), note: str(d["note"]),
+                soon: (d["soon"] as? NSNumber)?.boolValue, unseen: eps)
+}
+func parseSnap(_ data: Data) -> Snap? {
+    guard let o = try? JSONSerialization.jsonObject(with: data) else { Diag.last = "نص غير مقروء \(data.count)"; return nil }
+    guard let d = o as? [String: Any] else { Diag.last = "شكل غير متوقع"; return nil }
+    let mine = (d["mine"] as? [[String: Any]] ?? []).compactMap(parseItem)
+    let soon = (d["soon"] as? [[String: Any]] ?? []).compactMap(parseItem)
+    Diag.last = "مسلسلات \(mine.count) · قريباً \(soon.count)"
+    return Snap(updated: (d["updated"] as? NSNumber)?.doubleValue ?? 0, mine: mine, soon: soon)
+}
+
 enum Shared {
     static let entitlements: [String: Any] = {
         var dirs = [Bundle.main.bundleURL]
@@ -68,7 +89,7 @@ enum Shared {
     }
 
     static func load() -> Snap? {
-        readAll("widget").compactMap { try? JSONDecoder().decode(Snap.self, from: $0) }.max { $0.updated < $1.updated }
+        readAll("widget").compactMap { parseSnap($0) }.max { $0.updated < $1.updated }
     }
     static func save(_ s: Snap) { if let d = try? JSONEncoder().encode(s) { writeAll("widget", d) } }
     static func addPending(ep: String, show: String) {
@@ -110,15 +131,15 @@ enum Cloud {
         _ = try? await URLSession.shared.data(for: r)
     }
     static func loadSnap() async -> Snap? {
-        guard let s = await get(""), let d = s.data(using: .utf8) else { return nil }
-        return try? JSONDecoder().decode(Snap.self, from: d)
+        guard let s = await get("") else { Diag.last = "لا لقطة في السحابة"; return nil }
+        return parseSnap(Data(s.utf8))
     }
 }
 
 // آخر لقطة يحفظها الودجت عنده (مجلد الودجت نفسه)
 enum Own {
     static var file: URL? { FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first?.appendingPathComponent("mansati-last.json") }
-    static func load() -> Snap? { guard let f = file, let d = try? Data(contentsOf: f) else { return nil }; return try? JSONDecoder().decode(Snap.self, from: d) }
+    static func load() -> Snap? { guard let f = file, let d = try? Data(contentsOf: f) else { return nil }; return parseSnap(d) }
     static func save(_ s: Snap) { if let f = file, let d = try? JSONEncoder().encode(s) { try? d.write(to: f, options: .atomic) } }
 }
 
@@ -262,7 +283,7 @@ struct EmptyStateView: View {
         VStack(spacing: 6) {
             Image(systemName: "tv").font(.title2).foregroundStyle(Color.mnAccent)
             Text("افتح «منصّاتي» مرة لتظهر مسلسلاتك هنا").font(.caption).multilineTextAlignment(.center).foregroundStyle(Color.mnDim)
-            Text("رمز \(Shared.channels) · \(Cloud.key == nil ? "بلا سحابة" : "سحابة \(Cloud.lastStatus)")").font(.system(size: 9)).foregroundStyle(Color.mnDim.opacity(0.7))
+            Text("رمز \(Shared.channels) · \(Cloud.key == nil ? "بلا سحابة" : "سحابة \(Cloud.lastStatus)") · \(Diag.last)").font(.system(size: 9)).foregroundStyle(Color.mnDim.opacity(0.7))
         }
     }
 }
