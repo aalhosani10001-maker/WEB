@@ -85,6 +85,46 @@ enum Shared {
     }
 }
 
+// قناة السحابة: مستند باسم معرّف الجهاز للمطوّر — نفسه للتطبيق والودجت، ولا يحتاج صلاحيات توقيع
+enum Cloud {
+    static var key: String? { Bundle.main.object(forInfoDictionaryKey: "MNFirebaseKey") as? String }
+    static var project: String? { Bundle.main.object(forInfoDictionaryKey: "MNFirebaseProject") as? String }
+    static var lastStatus = 0
+    static func url(_ suffix: String) -> URL? {
+        guard let k = key, let p = project, let v = UIDevice.current.identifierForVendor?.uuidString.lowercased() else { return nil }
+        return URL(string: "https://firestore.googleapis.com/v1/projects/\(p)/databases/(default)/documents/widgets/w-\(v)\(suffix)?key=\(k)")
+    }
+    static func get(_ suffix: String) async -> String? {
+        guard let u = url(suffix) else { lastStatus = -2; return nil }
+        guard let (d, r) = try? await URLSession.shared.data(for: URLRequest(url: u, timeoutInterval: 8)) else { lastStatus = -1; return nil }
+        lastStatus = (r as? HTTPURLResponse)?.statusCode ?? 0
+        guard let j = try? JSONSerialization.jsonObject(with: d) as? [String: Any],
+              let f = j["fields"] as? [String: Any], let js = f["json"] as? [String: Any] else { return nil }
+        return js["stringValue"] as? String
+    }
+    static func put(_ suffix: String, _ json: String) async {
+        guard let u = url(suffix) else { return }
+        var r = URLRequest(url: u, timeoutInterval: 8); r.httpMethod = "PATCH"
+        r.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        r.httpBody = try? JSONSerialization.data(withJSONObject: ["fields": ["json": ["stringValue": json], "t": ["doubleValue": Date().timeIntervalSince1970]]])
+        _ = try? await URLSession.shared.data(for: r)
+    }
+    static func loadSnap() async -> Snap? {
+        guard let s = await get(""), let d = s.data(using: .utf8) else { return nil }
+        return try? JSONDecoder().decode(Snap.self, from: d)
+    }
+}
+
+// آخر لقطة يحفظها الودجت عنده (مجلد الودجت نفسه)
+enum Own {
+    static var file: URL? { FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first?.appendingPathComponent("mansati-last.json") }
+    static func load() -> Snap? { guard let f = file, let d = try? Data(contentsOf: f) else { return nil }; return try? JSONDecoder().decode(Snap.self, from: d) }
+    static func save(_ s: Snap) { if let f = file, let d = try? JSONEncoder().encode(s) { try? d.write(to: f, options: .atomic) } }
+}
+
+// الأحدث من كل القنوات
+func newest(_ list: [Snap?]) -> Snap? { list.compactMap { $0 }.max { $0.updated < $1.updated } }
+
 func newCount(_ n: Int) -> String {
     switch n {
     case 1: return "حلقة جديدة"
@@ -101,7 +141,7 @@ struct MarkSeen: AppIntent {
     init() {}
     init(show: String) { self.show = show }
     func perform() async throws -> some IntentResult {
-        guard var s = Shared.load(), let i = s.mine.firstIndex(where: { $0.id == show }) else { return .result() }
+        guard var s = newest([Own.load(), Shared.load()]) ?? (await Cloud.loadSnap()), let i = s.mine.firstIndex(where: { $0.id == show }) else { return .result() }
         var it = s.mine[i]
         guard var u = it.unseen, !u.isEmpty else { return .result() }
         let ep = u.removeFirst()
@@ -110,7 +150,14 @@ struct MarkSeen: AppIntent {
         if let n = u.first { it.note = "التالية: " + n.code; it.badge = newCount(u.count); it.soon = false }
         else { it.note = "شاهدت كل الحلقات المتوفرة"; it.badge = nil }
         s.mine.remove(at: i); s.mine.insert(it, at: 0)
-        Shared.save(s)
+        s.updated = Date().timeIntervalSince1970
+        Own.save(s); Shared.save(s)
+        // السحابة: العلامة للتطبيق، واللقطة الجديدة
+        var marks: [[String: String]] = []
+        if let p = await Cloud.get("-p"), let d = p.data(using: .utf8), let a = try? JSONSerialization.jsonObject(with: d) as? [[String: String]] { marks = a }
+        marks.append(["ep": ep.id, "show": show])
+        if let d = try? JSONSerialization.data(withJSONObject: marks), let js = String(data: d, encoding: .utf8) { await Cloud.put("-p", js) }
+        if let d = try? JSONEncoder().encode(s), let js = String(data: d, encoding: .utf8) { await Cloud.put("", js) }
         return .result()
     }
 }
@@ -124,12 +171,13 @@ struct Entry: TimelineEntry {
 struct Provider: TimelineProvider {
     func placeholder(in context: Context) -> Entry { Entry(date: .now, snap: nil, images: [:]) }
     func getSnapshot(in context: Context, completion: @escaping (Entry) -> Void) {
-        let s = Shared.load()
+        let s = newest([Own.load(), Shared.load()])
         completion(Entry(date: .now, snap: s, images: cachedImages(s, limit: 8)))
     }
     func getTimeline(in context: Context, completion: @escaping (Timeline<Entry>) -> Void) {
         Task {
-            let s = Shared.load()
+            let s = newest([Own.load(), Shared.load(), await Cloud.loadSnap()])
+            if let s { Own.save(s) }
             await fetchPosters(s, limit: 8)
             let e = Entry(date: .now, snap: s, images: cachedImages(s, limit: 8))
             completion(Timeline(entries: [e], policy: .after(Date().addingTimeInterval(15 * 60))))
@@ -212,7 +260,7 @@ struct EmptyStateView: View {
         VStack(spacing: 6) {
             Image(systemName: "tv").font(.title2).foregroundStyle(Color.mnAccent)
             Text("افتح «منصّاتي» مرة لتظهر مسلسلاتك هنا").font(.caption).multilineTextAlignment(.center).foregroundStyle(Color.mnDim)
-            Text("رمز \(Shared.channels == 0 ? 1 : 2) · قنوات \(Shared.channels)").font(.system(size: 9)).foregroundStyle(Color.mnDim.opacity(0.7))
+            Text("رمز \(Shared.channels) · \(Cloud.key == nil ? "بلا سحابة" : "سحابة \(Cloud.lastStatus)")").font(.system(size: 9)).foregroundStyle(Color.mnDim.opacity(0.7))
         }
     }
 }
