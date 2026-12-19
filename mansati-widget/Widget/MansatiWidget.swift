@@ -1,6 +1,7 @@
 import WidgetKit
 import SwiftUI
 import AppIntents
+import Security
 
 // ودجت «منصّاتي»: يقرأ لقطة «مسلسلاتي» التي يكتبها التطبيق في المجلد المشترك
 let groupID = "group.com.abdelaziz.mansati"
@@ -17,26 +18,68 @@ struct Item: Codable, Identifiable, Hashable {
 }
 struct Snap: Codable { var updated: Double; var mine: [Item]; var soon: [Item] }
 
+// التبادل مع التطبيق: بعد التوقيع الخارجي قد تتغير معرّفات المجموعة،
+// فنقرأ المسموح من ملف التوقيع ونستعمل كل القنوات: مجلدات المجموعات + سلسلة المفاتيح المشتركة
 enum Shared {
-    static var dir: URL? { FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: groupID) }
+    static let entitlements: [String: Any] = {
+        var dirs = [Bundle.main.bundleURL]
+        if Bundle.main.bundleURL.pathExtension == "appex" { dirs.append(Bundle.main.bundleURL.deletingLastPathComponent().deletingLastPathComponent()) }
+        for d in dirs {
+            guard let raw = try? Data(contentsOf: d.appendingPathComponent("embedded.mobileprovision")),
+                  let a = raw.range(of: Data("<?xml".utf8)),
+                  let b = raw.range(of: Data("</plist>".utf8), in: a.lowerBound..<raw.endIndex),
+                  let p = try? PropertyListSerialization.propertyList(from: raw.subdata(in: a.lowerBound..<b.upperBound), format: nil) as? [String: Any],
+                  let e = p["Entitlements"] as? [String: Any] else { continue }
+            return e
+        }
+        return [:]
+    }()
+    static let folders: [URL] = {
+        let groups = (entitlements["com.apple.security.application-groups"] as? [String]) ?? []
+        return Array(Set(groups + [groupID])).sorted().compactMap { FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: $0) }
+    }()
+    static let keyGroups: [String] = {
+        let list = (entitlements["keychain-access-groups"] as? [String]) ?? []
+        return list.filter { $0 != "com.apple.token" }.flatMap { $0.hasSuffix("*") ? [String($0.dropLast()) + "mansati"] : [$0] }
+    }()
+    static var channels: Int { folders.count + keyGroups.count }
+
+    static func readAll(_ name: String) -> [Data] {
+        var out = folders.compactMap { try? Data(contentsOf: $0.appendingPathComponent("mansati-\(name).json")) }
+        for g in keyGroups {
+            var q = query(name, g); q[kSecReturnData] = true; q[kSecMatchLimit] = kSecMatchLimitOne
+            var r: CFTypeRef?
+            if SecItemCopyMatching(q as CFDictionary, &r) == errSecSuccess, let d = r as? Data { out.append(d) }
+        }
+        return out
+    }
+    static func writeAll(_ name: String, _ data: Data) {
+        for f in folders { try? data.write(to: f.appendingPathComponent("mansati-\(name).json"), options: [.atomic]) }
+        for g in keyGroups {
+            let q = query(name, g)
+            if SecItemUpdate(q as CFDictionary, [kSecValueData: data] as CFDictionary) == errSecItemNotFound {
+                var add = q; add[kSecValueData] = data; add[kSecAttrAccessible] = kSecAttrAccessibleAfterFirstUnlock
+                SecItemAdd(add as CFDictionary, nil)
+            }
+        }
+    }
+    static func query(_ name: String, _ g: String) -> [CFString: Any] {
+        [kSecClass: kSecClassGenericPassword, kSecAttrService: "mansati", kSecAttrAccount: name, kSecAttrAccessGroup: g]
+    }
+
     static func load() -> Snap? {
-        guard let d = dir, let data = try? Data(contentsOf: d.appendingPathComponent("widget.json")) else { return nil }
-        return try? JSONDecoder().decode(Snap.self, from: data)
+        readAll("widget").compactMap { try? JSONDecoder().decode(Snap.self, from: $0) }.max { $0.updated < $1.updated }
     }
-    static func save(_ s: Snap) {
-        guard let d = dir, let data = try? JSONEncoder().encode(s) else { return }
-        try? data.write(to: d.appendingPathComponent("widget.json"), options: .atomic)
-    }
+    static func save(_ s: Snap) { if let d = try? JSONEncoder().encode(s) { writeAll("widget", d) } }
     static func addPending(ep: String, show: String) {
-        guard let d = dir else { return }
-        let f = d.appendingPathComponent("pending.json")
-        var arr = (try? JSONSerialization.jsonObject(with: Data(contentsOf: f))) as? [[String: String]] ?? []
+        let lists = readAll("pending").compactMap { (try? JSONSerialization.jsonObject(with: $0)) as? [[String: String]] }
+        var arr = lists.max { $0.count < $1.count } ?? []
         arr.append(["ep": ep, "show": show])
-        if let data = try? JSONSerialization.data(withJSONObject: arr) { try? data.write(to: f, options: .atomic) }
+        if let d = try? JSONSerialization.data(withJSONObject: arr) { writeAll("pending", d) }
     }
     static func posterFile(_ id: String) -> URL? {
-        guard let d = dir else { return nil }
-        let folder = d.appendingPathComponent("posters", isDirectory: true)
+        guard let base = folders.first ?? FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first else { return nil }
+        let folder = base.appendingPathComponent("posters", isDirectory: true)
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         return folder.appendingPathComponent(id.replacingOccurrences(of: ":", with: "_") + ".jpg")
     }
@@ -96,7 +139,7 @@ struct Provider: TimelineProvider {
     func fetchPosters(_ s: Snap?, limit: Int) async {
         for it in wanted(s, limit: limit) {
             guard let p = it.poster, let url = URL(string: p), let f = Shared.posterFile(it.id), !FileManager.default.fileExists(atPath: f.path) else { continue }
-            if let (data, _) = try? await URLSession.shared.data(from: url), let img = UIImage(data: data),
+            if let (data, _) = try? await URLSession.shared.data(for: URLRequest(url: url, timeoutInterval: 6)), let img = UIImage(data: data),
                let small = img.preparingThumbnail(of: CGSize(width: 160, height: 240)), let jpg = small.jpegData(compressionQuality: 0.8) {
                 try? jpg.write(to: f, options: .atomic)
             }
@@ -169,6 +212,7 @@ struct EmptyStateView: View {
         VStack(spacing: 6) {
             Image(systemName: "tv").font(.title2).foregroundStyle(Color.mnAccent)
             Text("افتح «منصّاتي» مرة لتظهر مسلسلاتك هنا").font(.caption).multilineTextAlignment(.center).foregroundStyle(Color.mnDim)
+            Text("رمز \(Shared.channels == 0 ? 1 : 2) · قنوات \(Shared.channels)").font(.system(size: 9)).foregroundStyle(Color.mnDim.opacity(0.7))
         }
     }
 }
