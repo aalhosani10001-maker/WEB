@@ -141,7 +141,9 @@ struct MarkSeen: AppIntent {
     init() {}
     init(show: String) { self.show = show }
     func perform() async throws -> some IntentResult {
-        guard var s = newest([Own.load(), Shared.load()]) ?? (await Cloud.loadSnap()), let i = s.mine.firstIndex(where: { $0.id == show }) else { return .result() }
+        var loaded = newest([Own.load(), Shared.load()])
+        if loaded == nil { loaded = await Cloud.loadSnap() }
+        guard var s = loaded, let i = s.mine.firstIndex(where: { $0.id == show }) else { return .result() }
         var it = s.mine[i]
         guard var u = it.unseen, !u.isEmpty else { return .result() }
         let ep = u.removeFirst()
