@@ -20,7 +20,7 @@ targets:
       path: Widget/Info.plist
       properties:
         CFBundleDisplayName: منصّاتي
-        CFBundleShortVersionString: "3.9.3"
-        CFBundleVersion: "38"
+        CFBundleShortVersionString: "4.4"
+        CFBundleVersion: "45"
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension

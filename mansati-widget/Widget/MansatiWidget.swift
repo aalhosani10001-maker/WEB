@@ -189,6 +189,23 @@ struct Entry: TimelineEntry {
     let date: Date
     let snap: Snap?
     let images: [String: UIImage]
+    var step: Int = 0
+}
+
+// 4.4: الصغير يتقلّب بين المسلسلات — كل ربع ساعة تلقائياً، وبزر «التالي»
+enum Rot {
+    static func get() -> Int { UserDefaults.standard.integer(forKey: "mn_rot") }
+    static func bump() { UserDefaults.standard.set(get() + 1, forKey: "mn_rot") }
+}
+struct NextShow: AppIntent {
+    static var title: LocalizedStringResource = "المسلسل التالي"
+    init() {}
+    func perform() async throws -> some IntentResult { Rot.bump(); return .result() }
+}
+func rotating(_ s: Snap?) -> [Item] {
+    let m = s?.mine ?? []
+    let aired = m.filter { !($0.unseen ?? []).isEmpty }
+    return aired.isEmpty ? m : aired
 }
 
 struct Provider: TimelineProvider {
@@ -202,11 +219,13 @@ struct Provider: TimelineProvider {
             let s = newest([Own.load(), Shared.load(), await Cloud.loadSnap()])
             if let s { Own.save(s) }
             await fetchPosters(s, limit: 8)
-            let e = Entry(date: .now, snap: s, images: cachedImages(s, limit: 8))
-            completion(Timeline(entries: [e], policy: .after(Date().addingTimeInterval(15 * 60))))
+            let imgs = cachedImages(s, limit: 8)
+            let n = max(1, min(rotating(s).count, 12))
+            let entries = (0..<n).map { k in Entry(date: Date().addingTimeInterval(Double(k) * 15 * 60), snap: s, images: imgs, step: k) }
+            completion(Timeline(entries: entries, policy: .atEnd))
         }
     }
-    func wanted(_ s: Snap?, limit: Int) -> [Item] { Array(((s?.mine ?? []) + (s?.soon ?? [])).prefix(limit + 6)) }
+    func wanted(_ s: Snap?, limit: Int) -> [Item] { Array(((s?.mine ?? []) + (s?.soon ?? [])).prefix(limit + 8)) }
     func fetchPosters(_ s: Snap?, limit: Int) async {
         for it in wanted(s, limit: limit) {
             guard let p = it.poster, let url = URL(string: p), let f = Shared.posterFile(it.id), !FileManager.default.fileExists(atPath: f.path) else { continue }
@@ -227,13 +246,18 @@ struct Provider: TimelineProvider {
 
 // الألوان من ثيم «ليل هادئ»
 extension Color {
-    static let mnBg = Color(red: 0x12/255, green: 0x15/255, blue: 0x1C/255)
-    static let mnCard = Color(red: 0x25/255, green: 0x2B/255, blue: 0x36/255)
-    static let mnAccent = Color(red: 0x5E/255, green: 0xC4/255, blue: 0xB6/255)
-    static let mnOnAccent = Color(red: 0x0E/255, green: 0x2B/255, blue: 0x27/255)
-    static let mnGold = Color(red: 0xF2/255, green: 0xC9/255, blue: 0x4C/255)
-    static let mnText = Color(red: 0xE6/255, green: 0xE8/255, blue: 0xEB/255)
-    static let mnDim = Color(red: 0x8A/255, green: 0x93/255, blue: 0xA3/255)
+    // 4.4: نهار وليل حسب الجوال (نفس ألوان التطبيق)
+    static func dyn(_ night: UInt32, _ day: UInt32) -> Color {
+        func c(_ v: UInt32) -> UIColor { UIColor(red: CGFloat((v >> 16) & 255) / 255, green: CGFloat((v >> 8) & 255) / 255, blue: CGFloat(v & 255) / 255, alpha: 1) }
+        return Color(UIColor { $0.userInterfaceStyle == .light ? c(day) : c(night) })
+    }
+    static let mnBg = dyn(0x12151C, 0xF6F4EF)
+    static let mnCard = dyn(0x252B36, 0xECE8E0)
+    static let mnAccent = dyn(0x5EC4B6, 0x0F766E)
+    static let mnOnAccent = dyn(0x0E2B27, 0xFFFFFF)
+    static let mnGold = dyn(0xF2C94C, 0xC98A0B)
+    static let mnText = dyn(0xE6E8EB, 0x1B1B1B)
+    static let mnDim = dyn(0x8A93A3, 0x77736B)
 }
 
 func link(_ id: String) -> URL { URL(string: "mansati://open?id=" + (id.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? id))! }
@@ -292,7 +316,10 @@ struct EmptyStateView: View {
 struct SmallView: View {
     let e: Entry
     var body: some View {
-        if let it = e.snap?.mine.first {
+        let list = rotating(e.snap)
+        if !list.isEmpty {
+            let i = (Rot.get() + e.step) % list.count
+            let it = list[i]
             HStack(alignment: .top, spacing: 8) {
                 Poster(item: it, image: e.images[it.id]).frame(width: 52, height: 78)
                 VStack(alignment: .leading, spacing: 4) {
@@ -304,6 +331,18 @@ struct SmallView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .overlay(alignment: .bottom) { SeenButton(item: it, big: true) }
+            .overlay(alignment: .topLeading) {
+                if list.count > 1 {
+                    Button(intent: NextShow()) {
+                        HStack(spacing: 2) {
+                            Text("\(i + 1)/\(list.count)").font(.system(size: 9, weight: .bold))
+                            Image(systemName: "chevron.left").font(.system(size: 10, weight: .bold))
+                        }
+                        .foregroundStyle(Color.mnAccent).padding(.horizontal, 6).padding(.vertical, 3)
+                        .background(Color.mnCard, in: Capsule())
+                    }.buttonStyle(.plain).environment(\.layoutDirection, .leftToRight)
+                }
+            }
             .widgetURL(link(it.id))
         } else { EmptyStateView() }
     }
