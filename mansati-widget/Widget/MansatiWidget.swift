@@ -277,10 +277,25 @@ struct Poster: View {
 struct Badge: View {
     let text: String; let soon: Bool
     var body: some View {
-        Text(text).font(.system(size: 10, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7)
-            .padding(.horizontal, 6).padding(.vertical, 2)
-            .background(soon ? Color.mnGold : Color.mnAccent, in: Capsule())
-            .foregroundStyle(soon ? Color.black : Color.mnOnAccent)
+        // 4.7: «نزلت اليوم · باقي 8» = جزء أصفر + جزء داكن
+        let parts = text.components(separatedBy: " · ")
+        if parts.count == 2, parts[0].hasPrefix("نزلت") {
+            let today = parts[0] == "نزلت اليوم"
+            HStack(spacing: 0) {
+                Text(parts[0]).padding(.horizontal, 5).padding(.vertical, 2)
+                    .background(today ? Color(red: 0.96, green: 0.72, blue: 0) : Color(red: 0.95, green: 0.87, blue: 0.64))
+                    .foregroundStyle(Color(red: 0.16, green: 0.11, blue: 0))
+                Text(parts[1]).padding(.horizontal, 5).padding(.vertical, 2)
+                    .background(Color.black.opacity(0.85)).foregroundStyle(Color.white)
+            }
+            .font(.system(size: 9, weight: .bold)).lineLimit(1).minimumScaleFactor(0.6)
+            .clipShape(Capsule())
+        } else {
+            Text(text).font(.system(size: 10, weight: .bold)).lineLimit(1).minimumScaleFactor(0.7)
+                .padding(.horizontal, 6).padding(.vertical, 2)
+                .background(soon ? Color.mnGold : Color.mnAccent, in: Capsule())
+                .foregroundStyle(soon ? Color.black : Color.mnOnAccent)
+        }
     }
 }
 
