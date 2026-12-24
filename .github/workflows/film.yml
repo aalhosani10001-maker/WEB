@@ -1,0 +1,20 @@
+name: gpu-job
+on:
+  push:
+    branches: [film]
+permissions:
+  contents: write
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q -U kaggle pynacl
+      - run: python job.py
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      - run: |
+          cd out && git init -q -b film-out && git add -A
+          git -c user.name=job -c user.email=job@local commit -qm "${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" film-out
